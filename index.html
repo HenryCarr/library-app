@@ -100,7 +100,7 @@ body.viewonly #nav button[data-v="add"],body.viewonly #nav button[data-v="check"
   <p>This page works directly on your library folder: browse and search, add and edit files, merge with a shared library and see the change log, all in one place.</p>
   <p class="note" id="nosupport" style="display:none"><b class="bad">This browser can't open folders.</b> To use a library folder, open this page in <b>Google Chrome</b> or <b>Microsoft Edge</b> on a laptop or desktop computer. On this device you can connect to a library server instead (below).</p>
   <div class="row" style="margin-top:10px"><button class="pri" id="openBtn">Choose library folder…</button><button id="reopenBtn" class="hide"></button></div>
-  <p class="note">Pick the folder that holds the library (for the shared one, <b>SheetMusicLibrary</b> on your Google Drive). Choosing an empty folder lets you set up a new personal library. The browser will ask once for permission to read and save files there.</p>
+  <p class="note">Pick the folder that holds your library: a folder on this computer, or one synced from cloud storage such as Google Drive, OneDrive or Dropbox. Choosing an empty folder lets you set up a new library there, personal or shared. The browser will ask once for permission to read and save files there.</p>
  </div>
  <div class="card">
   <h2>Or connect to a library server</h2>
@@ -629,7 +629,7 @@ async function compare(o){const A=lib,B=o.L;const all=[...A.items.values(),...B.
  for(const b of B.items.values()){if(A.items.has(b.id))continue;if(b.fileHash&&hashA.has(b.fileHash))continue;if(b.personal)continue;pull.push({b,sel:false})}
  MG={o,push,pull,conf,personal,same,showPers:false,pq:''};renderMerge()}
 function renderMerge(){const box=$('#mergebox');
- const conn='<div class="card"><h2>Merge and share</h2><p>Connect another library: the shared one on Google Drive, a friend\'s, or your own personal library. Your items are pushed into it by default (except personal ones), and you pick what to pull back. Nothing downloads unless you tick it.</p><div class="row"><button class="pri" id="connB">Connect another library folder…</button>'+others.map((o,i)=>'<button data-o="'+i+'">'+esc(o.name)+(o.L?'':' (reconnect)')+'</button>').join('')+'</div><p class="note">This library: <b>'+esc(lib.meta.name)+'</b> ('+esc(lib.meta.kind)+'). Every merge is written to the change log of both libraries.</p></div>';
+ const conn='<div class="card"><h2>Merge and share</h2><p>Connect another library: a shared one, someone else\'s, or your own personal library. Your items are pushed into it by default (except personal ones), and you pick what to pull back. Nothing downloads unless you tick it.</p><div class="row"><button class="pri" id="connB">Connect another library folder…</button>'+others.map((o,i)=>'<button data-o="'+i+'">'+esc(o.name)+(o.L?'':' (reconnect)')+'</button>').join('')+'</div><p class="note">This library: <b>'+esc(lib.meta.name)+'</b> ('+esc(lib.meta.kind)+'). Every merge is written to the change log of both libraries.</p></div>';
  if(!MG){box.innerHTML=conn;bindMerge();return}
  const B=MG.o.L;const row=(it,extra)=>'<td>'+esc(it.song||baseOf(it.path))+'<div class="mute small">'+esc(it.work||'')+' · '+esc(fileLabel(it).t)+' · '+esc(it.version||'')+'</div></td><td class="small">'+esc((it.updated||'').slice(0,10))+(it.updatedBy?' by '+esc(it.updatedBy):'')+'</td>'+(extra||'');
  const pq=fold(MG.pq);const pullShown=MG.pull.filter(x=>!pq||view2(x.b).includes(pq));

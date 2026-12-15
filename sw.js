@@ -1,7 +1,7 @@
 /* Service worker: lets the Library App install like an app and open without a connection.
    Only the app's own files are cached. Library files and the Library Server API are never cached here.
    Bump VERSION whenever the app changes so everyone gets the new version on their next visit. */
-const VERSION = '2026.12.15';
+const VERSION = '2026.12.15b';
 const CACHE = 'library-app-' + VERSION;
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
