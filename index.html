@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#8e2c3c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="app-version" content="2026.12.15">
+<title>Library App</title>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d1b18;--mute:#6d675e;--line:#e4dfd6;--acc:#8a2f3d;--accbg:#f4e4e6;--chip:#efe9df;--ok:#2f6b3a;--warn:#9a5b00;--bad:#a12a2a}
+@media (prefers-color-scheme:dark){:root{--bg:#161412;--card:#201d1a;--ink:#f1ece4;--mute:#a79f94;--line:#35302a;--acc:#e08a98;--accbg:#3a2328;--chip:#2b2723;--ok:#7fc28b;--warn:#e0a84a;--bad:#ef8a8a}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}button.pri:hover{filter:brightness(1.08)}
+button.link{border:0;background:none;color:var(--acc);padding:0;text-decoration:underline}
+button.link.sl{color:inherit;text-decoration:none;text-align:left}button.link.sl:hover{color:var(--acc);text-decoration:underline}
+#drawer button.link{text-align:left}#drawer .badge{white-space:nowrap}
+.dfile{border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:6px 0}.dfile.on{border-color:var(--acc)}.dfile .row{gap:6px;flex-wrap:wrap;align-items:center}
+button.small{padding:2px 8px;font-size:13px}button:disabled{opacity:.5;cursor:default}
+input,select,textarea{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 8px;min-width:0}
+textarea{width:100%;min-height:54px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1250px;margin:0 auto;padding:10px 16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+h1{font:600 22px/1.2 Georgia,serif;margin:0}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--mute);font-size:12px;vertical-align:middle}
+.badge.acc{background:var(--accbg);color:var(--acc)}
+nav{display:flex;gap:2px;width:100%;overflow-x:auto}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 12px;color:var(--mute)}
+nav button.on{border-bottom-color:var(--acc);color:var(--ink);font-weight:600}
+.who{margin-left:auto;font-size:13px;color:var(--mute)}
+main{max-width:1250px;margin:0 auto;padding:16px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.mute{color:var(--mute)}.small{font-size:13px}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 16px}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute)}
+label.f input,label.f select,label.f textarea{color:var(--ink);font-size:15px}
+h2{font:600 18px/1.3 Georgia,serif;margin:4px 0 10px}h3{font-size:14px;margin:12px 0 6px}
+/* browse */
+.browse{display:grid;grid-template-columns:290px 1fr;gap:16px}
+@media (max-width:860px){.browse{grid-template-columns:1fr}}
+#q{width:100%;padding:10px 12px;font-size:16px}
+.fg{margin:12px 0}.fg h3{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:var(--chip);border:1px solid transparent;font-size:13px;cursor:pointer;user-select:none}
+.chip.on{background:var(--acc);color:#fff}.chip small{opacity:.7}
+.chip.static{cursor:default}
+.res-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.song{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.song .sh{padding:10px 14px 6px}.song .st{font-weight:600;font-size:16px}.song .sm{color:var(--mute);font-size:13px}
+.song .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.song .tags .chip{cursor:default;font-size:12px;padding:1px 7px}
+.file{display:flex;gap:10px;align-items:center;padding:7px 14px;border-top:1px solid var(--line);font-size:14px}
+.file:hover{background:var(--bg)}
+.file .ty{min-width:96px;font-size:12px;color:var(--mute)}
+.file .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file .act{display:flex;gap:6px}
+.pers{font-size:11px;padding:0 6px;border-radius:999px;background:var(--accbg);color:var(--acc)}
+/* drawer */
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(520px,100%);background:var(--card);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.12);z-index:20;transform:translateX(105%);transition:transform .18s;overflow:auto;padding:18px}
+#drawer.on{transform:none}
+dl.kv{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;margin:8px 0;font-size:14px}dl.kv dt{color:var(--mute)}dl.kv dd{margin:0;overflow-wrap:anywhere}
+/* form */
+.sect{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.sect>h3{margin-top:0}
+.checks{display:flex;flex-wrap:wrap;gap:5px}
+.note{font-size:13px;color:var(--mute);margin:4px 0}
+.known{background:var(--accbg);color:var(--acc);border-radius:8px;padding:6px 10px;font-size:13px;margin:6px 0}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--mute)}
+.drop.over{border-color:var(--acc);background:var(--accbg)}
+.yrs{display:grid;grid-template-columns:90px 1fr;gap:6px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th,table.t td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font-size:12px;color:var(--mute);font-weight:600}
+/* overlays */
+#busy{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:50}
+#busy.on{display:flex}#busy .card{min-width:320px;max-width:90%}
+progress{width:100%}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:14px;z-index:60;display:none;max-width:90%}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:55}
+#modal.on{display:flex}#modal .card{width:min(560px,94%);max-height:90vh;overflow:auto}
+#start{max-width:640px;margin:40px auto}
+.hide{display:none!important}
+.file b{font-weight:600}
+#catedit .card{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow:auto}
+@media (max-width:860px){#catedit .card{position:static;max-height:none}}
+.yrow{display:grid;grid-template-columns:110px 1fr auto;gap:6px;margin-bottom:6px}.yrow button{padding:2px 8px}
+.fmode{font-size:12px;padding:1px 4px;margin-left:6px;font-weight:normal}
+@media (max-width:600px){.hwrap{flex-wrap:wrap}#nav{overflow-x:auto;white-space:nowrap;flex-wrap:nowrap}#nav button{flex:0 0 auto}.grid2{grid-template-columns:1fr}#drawer{width:100%}.yrow{grid-template-columns:80px 1fr auto}}
+#ftoggle{display:none;margin:6px 0}
+@media (max-width:860px){.browse{grid-template-columns:minmax(0,1fr)}.browse>*{min-width:0}#ftoggle{display:inline-block}#facets.shut,#clearF.shut{display:none}main{padding:10px}.card{overflow-wrap:anywhere}}
+body.viewonly #nav button[data-v="add"],body.viewonly #nav button[data-v="check"],body.viewonly #nav button[data-v="merge"],body.viewonly [data-fedit],body.viewonly [data-fdel],body.viewonly #dcat,body.viewonly #csave{display:none}
+</style></head><body>
+<header><div class="hwrap">
+ <h1 id="libname">Library App</h1><span id="libkind" class="badge hide"></span>
+ <span class="who" id="who"></span>
+ <nav id="nav" class="hide">
+  <button data-v="browse" class="on">Browse and search</button><button data-v="catalogue">Catalogue</button><button data-v="add">Add or edit</button><button data-v="check">Check library</button><button data-v="merge">Merge and share</button><button data-v="log">Change log</button><button data-v="settings">Settings</button>
+ </nav>
+</div></header>
+<main>
+<section id="start">
+ <div class="card">
+  <h2>Open your library</h2>
+  <p>This page works directly on your library folder: browse and search, add and edit files, merge with a shared library and see the change log, all in one place.</p>
+  <p class="note" id="nosupport" style="display:none"><b class="bad">This browser can't open folders.</b> To use a library folder, open this page in <b>Google Chrome</b> or <b>Microsoft Edge</b> on a laptop or desktop computer. On this device you can connect to a library server instead (below).</p>
+  <div class="row" style="margin-top:10px"><button class="pri" id="openBtn">Choose library folder…</button><button id="reopenBtn" class="hide"></button></div>
+  <p class="note">Pick the folder that holds the library (for the shared one, <b>SheetMusicLibrary</b> on your Google Drive). Choosing an empty folder lets you set up a new personal library. The browser will ask once for permission to read and save files there.</p>
+ </div>
+ <div class="card">
+  <h2>Or connect to a library server</h2>
+  <p>A library kept on a Library Server works on any device, phones and tablets included.</p>
+  <div class="grid2"><label class="f">Server address<input id="srvUrl" placeholder="https://library.example.com" autocomplete="url"></label><label class="f">Access key<input id="srvKey" type="password" autocomplete="off"></label></div>
+  <div class="row" style="margin-top:10px"><button class="pri" id="srvBtn">Connect</button><button id="srvRe" class="hide"></button></div>
+ </div>
+ <p class="note" style="text-align:center"><button class="link hide" id="installBtn">Install the Library App on this device</button></p>
+</section>
+
+<section class="view" id="v-browse"><div class="browse">
+ <aside>
+  <input id="q" type="search" placeholder="Search: song, show, writer, tag…" autocomplete="off">
+  <div class="note" id="qparse" style="margin:4px 0"></div><div class="note">Try <i>2000s tenor backing track</i>, <i>contemporary tenor backing track</i>, <i>kander and ebb</i>, <i>patter</i>, <i>1 minute cut</i>. Words of different kinds must all match; words of the same kind are alternatives (1970s 1980s = either). Type a year range like 1964-1968.</div>
+  <button class="small" id="ftoggle">Show filters</button><div id="facets"></div>
+  <button class="small" id="clearF">Clear all filters</button>
+ </aside>
+ <div><div class="res-head"><b id="count"></b><span class="mute small" id="countsub"></span><span style="flex:1"></span><select id="sort"><option value="work">Sort by show</option><option value="song">Sort by song</option><option value="year">Sort by year</option><option value="new">Newest changes first</option></select></div><div id="results"></div></div>
+</div></section>
+
+<section class="view" id="v-catalogue"><div id="catbox"></div></section>
+<section class="view" id="v-add"><div class="card" id="formcard"></div></section>
+<section class="view" id="v-check"><div id="checkbox"></div></section>
+<section class="view" id="v-merge"><div id="mergebox"></div></section>
+<section class="view" id="v-log"><div class="card"><div class="row"><h2 style="margin:0">Change log</h2><span style="flex:1"></span><input id="logq" type="search" placeholder="Filter the log"></div><p class="note">Every add, change, delete and merge, newest first. Everyone with access to this library can read it.</p><div id="logbox"></div></div></section>
+<section class="view" id="v-settings"><div id="setbox"></div></section>
+</main>
+<aside id="drawer"></aside>
+<div id="modal"><div class="card" id="modalc"></div></div>
+<div id="busy"><div class="card"><b id="busymsg">Working…</b><progress id="busyp"></progress><div class="note" id="busysub"></div></div></div>
+<div id="toast"></div>
+<script>
+'use strict';
+/* =========================================================================
+   Library App - one interface over a library folder.
+   Data lives in <library>/_library/ :
+     library.json        settings, lists, custom fields
+     items/<id>.json     one record per file
+     songs/<id>.json     one record per song (catalogue / knowledge)
+     works/<id>.json     one record per show or other work
+     log/<time>.json     one entry per change (add, edit, delete, merge)
+   One small file per record keeps simultaneous edits on Google Drive apart.
+   ========================================================================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+const slug=s=>String(s||'').normalize('NFKD').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'x';
+const songId=(w,s)=>'s-'+slug(w)+'--'+slug(s), workId=w=>'w-'+slug(w);
+const nowISO=()=>new Date().toISOString().replace(/\.\d+Z$/,'Z');
+const rand=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(b=>(b%36).toString(36)).join('')};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const list=v=>Array.isArray(v)?v:(v?String(v).split(/\s*[;,]\s*/).map(x=>x.trim()).filter(Boolean):[]);
+const uniq=a=>[...new Set(a.filter(x=>x!==''&&x!=null))];
+const sanitize=s=>String(s||'').replace(/[?:\/\\"<>|*]/g,'').replace(/\s+/g,' ').trim();
+const extOf=p=>{const m=/\.[^./]+$/.exec(p);return m?m[0]:''};
+const baseOf=p=>p.split('/').pop();
+function stable(o){if(Array.isArray(o))return '['+o.map(stable).join(',')+']';if(o&&typeof o==='object')return '{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+stable(o[k])).join(',')+'}';return JSON.stringify(o===undefined?null:o)}
+async function sha256(data){const buf=data instanceof ArrayBuffer?data:(typeof data==='string'?new TextEncoder().encode(data):await data.arrayBuffer());const h=await crypto.subtle.digest('SHA-256',buf);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+const dataHash=it=>{const o=clone(it);delete o.fileHash;delete o.updated;delete o.updatedBy;delete o.id;return sha256(stable(o))};
+function toast(m,ms=3200){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',ms)}
+function busy(msg,done,total,sub){const b=$('#busy');if(msg===false){b.classList.remove('on');return}b.classList.add('on');$('#busymsg').textContent=msg;const p=$('#busyp');if(total){p.max=total;p.value=done}else p.removeAttribute('value');$('#busysub').textContent=sub||(total?done+' of '+total:'')}
+function modal(html){$('#modalc').innerHTML=html;$('#modal').classList.add('on');return $('#modalc')}
+function closeModal(){$('#modal').classList.remove('on')}
+function ask(title,body,buttons){return new Promise(res=>{const c=modal('<h2>'+esc(title)+'</h2><div>'+body+'</div><div class="row" style="margin-top:14px;justify-content:flex-end">'+buttons.map((b,i)=>'<button data-i="'+i+'" class="'+(b.pri?'pri':'')+'">'+esc(b.label)+'</button>').join('')+'</div>');c.querySelectorAll('button[data-i]').forEach(btn=>btn.onclick=()=>{const v=buttons[+btn.dataset.i].value;const form={};c.querySelectorAll('[name]').forEach(el=>form[el.name]=el.type==='checkbox'?el.checked:el.value);closeModal();res({value:v,form})})})}
+const userName=()=>{try{return localStorage.getItem('libapp.user')||''}catch(e){return ''}};
+/* the user's name: kept in this browser and, for a personal library, in that library's settings too, so it follows them to another computer */
+const setUserName=n=>{try{localStorage.setItem('libapp.user',n)}catch(e){}try{if(typeof lib!=='undefined'&&lib&&lib.meta&&lib.meta.kind==='personal'&&n&&lib.meta.owner!==n){lib.meta.owner=n;lib.saveMeta()}}catch(e){}};
+
+/* ---------- small IndexedDB store, to remember folders between visits ---------- */
+const idb={db:null,async open(){if(this.db)return this.db;this.db=await new Promise((res,rej)=>{const r=indexedDB.open('libapp',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return this.db},
+ async get(k){try{const db=await this.open();return await new Promise(res=>{const r=db.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res(undefined)})}catch(e){return undefined}},
+ async set(k,v){try{const db=await this.open();await new Promise(res=>{const tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=res;tx.onerror=res})}catch(e){}}};
+
+/* ---------- file system helpers ---------- */
+async function getDir(root,path,create=false){let d=root;for(const p of String(path).split('/').filter(Boolean))d=await d.getDirectoryHandle(p,{create});return d}
+async function getFileH(root,path,create=false){const parts=path.split('/');const n=parts.pop();const d=await getDir(root,parts.join('/'),create);return d.getFileHandle(n,{create})}
+async function readText(root,path){return (await (await getFileH(root,path)).getFile()).text()}
+async function readJSON(root,path){return JSON.parse(await readText(root,path))}
+async function writeFile(root,path,data){const h=await getFileH(root,path,true);const w=await h.createWritable();await w.write(data);await w.close()}
+const writeJSON=(root,path,o)=>writeFile(root,path,JSON.stringify(o,null,1));
+async function exists(root,path){try{await getFileH(root,path);return true}catch(e){return false}}
+async function removeFile(root,path){const parts=path.split('/');const n=parts.pop();const d=await getDir(root,parts.join('/'));await d.removeEntry(n)}
+async function copyFile(sr,sp,dr,dp){const f=await (await getFileH(sr,sp)).getFile();await writeFile(dr,dp,f)}
+async function moveFile(root,from,to){if(from===to)return;await copyFile(root,from,root,to);await removeFile(root,from)}
+async function uniquePath(root,path){if(!await exists(root,path))return path;const e=extOf(path),b=path.slice(0,path.length-e.length);for(const L of 'BCDEFGHIJKLMNOPQRSTUVWXYZ'){const p=b+', Copy '+L+e;if(!await exists(root,p))return p}return b+', '+rand(4)+e}
+const SKIP_DIRS=new Set(['_library','_Removed','_Backups','.tmp.drivedownload','.tmp.driveupload']);
+const SKIP_FILES=new Set(['Library App.html','Library.html','Catalogue.xlsx','README.md','Song Tag Review.xlsx','desktop.ini','.DS_Store','Thumbs.db']);
+async function* walk(dir,prefix=''){for await(const [n,h] of dir.entries()){const p=prefix?prefix+'/'+n:n;if(h.kind==='directory'){if(SKIP_DIRS.has(n)||n.startsWith('.'))continue;yield* walk(h,p)}else{if(SKIP_FILES.has(n))continue;if(n.startsWith('~$')||n.startsWith('.'))continue;yield [p,h]}}}
+async function jsonHandles(root,dir){try{const d=await getDir(root,dir);const out=[];for await(const [n,h] of d.entries())if(h.kind==='file'&&n.endsWith('.json'))out.push(h);return out}catch(e){return []}}
+async function pool(arr,n,fn,progress){let i=0,done=0;const res=new Array(arr.length);async function w(){while(i<arr.length){const k=i++;try{res[k]=await fn(arr[k],k)}catch(e){console.warn(e);res[k]=undefined}done++;progress&&progress(done,arr.length)}}await Promise.all(Array.from({length:Math.min(n,arr.length)||0},w));return res}
+
+/* ---------- defaults for a brand new library ---------- */
+const DEFAULT_LISTS={types:['Sheet music','Backing track','Notebash','Pro shot','Monologue','Play','Script','Self tape','Other'],scopes:['Single song','Full score'],sources:['Musical','Album','Single','Film','TV','Concert / classical','Other'],
+ voiceParts:['Soprano','Mezzo-soprano','Alto','Tenor','Baritone','Bass','Character voice (outside the usual parts)','All parts'],
+ repCategories:['Character','Comedy','Ballad','Up-tempo','Sondheim','Patter','Disney / Family','Golden Age (pre-1960)','Post Golden Age (1960s)','Late 1900s (1970s–90s)','Contemporary (2000s+)','Megamusical','Legit','Pop','Rock','Non-theatre pop/rock'],
+ genres:['Contemporary','Disney','Pop/Rock','Classic','Golden Age','Jazz','Choral','Christmas','Operetta','Standard'],songTypes:['Solo','Duet','Group','Dance/instrumental'],
+ versions:['Piano-Vocal','Piano-Vocal-Guitar','Vocal Line','Vocal Part','Accompaniment Only','Audition Cut','Female Key','Male Key','Rehearsal Keyboard','Rehearsal Book','Piano-Conductor','Full Score','Vocal Score','Backing Track','Notebash'],
+ howObtained:['Bought','Photocopy of a bought copy','Performance score','Downloaded','Found free','Own transcription/arrangement','Self-made','Recording by a friend','Unknown'],cutUnits:['min','sec','bars'],
+ formats:['PDF','MuseScore','MusicXML','MIDI','MP3','M4A','WAV','MP4','MOV','DOCX','Image']};
+const FOLDERS={'Notebash':'Notebashes/{work}/','Self tape':'Self Tapes/','Pro shot':'Pro Shots/{work}/','Monologue':'Monologues/','Play':'Plays/','Script':'Scripts/{work}/'};
+const FORMAT_BY_EXT={'.pdf':'PDF','.mscz':'MuseScore','.musicxml':'MusicXML','.mxl':'MusicXML','.xml':'MusicXML','.mid':'MIDI','.midi':'MIDI','.mp3':'MP3','.m4a':'M4A','.wav':'WAV','.mp4':'MP4','.mov':'MOV','.docx':'DOCX','.doc':'DOCX','.png':'Image','.jpg':'Image','.jpeg':'Image'};
+const AUDIO=new Set(['.mp3','.m4a','.wav','.aac','.ogg','.flac']),VIDEO=new Set(['.mp4','.mov','.m4v','.webm']);
+
+/* ---------- a library = a folder with a _library subfolder ---------- */
+class Library{
+ constructor(root){this.root=root;this.items=new Map;this.songs=new Map;this.works=new Map;this.characters=new Map;this.creators=new Map;this.meta=null}
+ map(kind){return {work:this.works,song:this.songs,character:this.characters,creator:this.creators,item:this.items}[kind]}
+ saveRec(kind,r){this.map(kind).set(r.id,r);return writeJSON(this.root,'_library/'+REC_DIR[kind]+'/'+r.id+'.json',r)}
+ async delRec(kind,id){this.map(kind).delete(id);try{await removeFile(this.root,'_library/'+REC_DIR[kind]+'/'+id+'.json')}catch(e){}}
+ static async isLibrary(root){return exists(root,'_library/library.json')}
+ static async hasBundle(root){return exists(root,'_library/import-bundle.json')}
+ // First run: the catalogue arrives as one bundle file and is unpacked here into one small file per record.
+ static async unpack(root,progress){const B=await readJSON(root,'_library/import-bundle.json');const jobs=[];
+  for(const k of ['items','songs','works','characters','creators','log'])for(const o of B[k]||[])jobs.push(['_library/'+k+'/'+(k==='log'?o._file:o.id+'.json'),o]);
+  await pool(jobs,8,async([p,o])=>{if(o._file){o=clone(o);delete o._file}await writeJSON(root,p,o)},progress);
+  await writeJSON(root,'_library/library.json',B.library);
+  try{await removeFile(root,'_library/import-bundle.json')}catch(e){}
+  return jobs.length}
+ static async create(root,{name,kind,from}){
+  const meta={schema:1,name:name||root.name||'My Library',kind:kind||'personal',created:nowISO(),maintainers:[userName()].filter(Boolean),
+   lists:clone(from?from.meta.lists:DEFAULT_LISTS),writerTeams:clone(from?from.meta.writerTeams||{}:{}),bands:clone(from?from.meta.bands||[]:[]),customFields:[]};
+  for(const d of ['items','songs','works','characters','creators','log'])await getDir(root,'_library/'+d,true);
+  await writeJSON(root,'_library/library.json',meta);
+  const L=new Library(root);L.meta=meta;
+  if(from){for(const k of ['song','work','character','creator'])await pool([...from.map(k).values()],8,r=>L.saveRec(k,clone(r)))}
+  await L.log({action:'create',summary:'Set up this library ('+meta.kind+')'+(from?', starting with the song and show catalogue from '+from.meta.name+' (no files)':'')});
+  return L}
+ async load(progress){
+  this.meta=await readJSON(this.root,'_library/library.json');this.meta.lists=Object.assign(clone(DEFAULT_LISTS),this.meta.lists||{});this.meta.customFields=this.meta.customFields||[];
+  if(this.root.readAllJSON){let n=0;for(const [d,m] of [['items',this.items],['songs',this.songs],['works',this.works],['characters',this.characters],['creators',this.creators]]){for(const o of await this.root.readAllJSON('_library/'+d))if(o&&o.id)m.set(o.id,o);if(progress)progress(++n,5)}return}
+  const hs=[];for(const [d,m] of [['items',this.items],['songs',this.songs],['works',this.works],['characters',this.characters],['creators',this.creators]])(await jsonHandles(this.root,'_library/'+d)).forEach(h=>hs.push([h,m]));
+  await pool(hs,24,async([h,m])=>{const o=JSON.parse(await (await h.getFile()).text());if(o&&o.id)m.set(o.id,o)},progress)}
+ saveItem(it){this.items.set(it.id,it);return writeJSON(this.root,'_library/items/'+it.id+'.json',it)}
+ saveSong(s){this.songs.set(s.id,s);return writeJSON(this.root,'_library/songs/'+s.id+'.json',s)}
+ saveWork(w){this.works.set(w.id,w);return writeJSON(this.root,'_library/works/'+w.id+'.json',w)}
+ saveMeta(){return writeJSON(this.root,'_library/library.json',this.meta)}
+ async deleteItem(id){this.items.delete(id);try{await removeFile(this.root,'_library/items/'+id+'.json')}catch(e){}}
+ async log(e){e=Object.assign({schema:1,when:nowISO(),who:userName()||'someone'},e);await writeJSON(this.root,'_library/log/'+e.when.replace(/:/g,'-')+'-'+rand(6)+'.json',e);return e}
+ async readLog(){const hs=await jsonHandles(this.root,'_library/log');const out=await pool(hs,24,async h=>JSON.parse(await (await h.getFile()).text()));return out.filter(Boolean).sort((a,b)=>(b.when||'').localeCompare(a.when||''))}
+ song(it){return this.songs.get(songId(it.work,it.song))}
+ async fileOf(it){return (await getFileH(this.root,it.path)).getFile()}
+ async ensureHash(it){if(it.fileHash)return it.fileHash;const f=await this.fileOf(it);it.fileHash=await sha256(f);await this.saveItem(it);return it.fileHash}
+}
+const REC_DIR={item:'items',song:'songs',work:'works',character:'characters',creator:'creators'};
+let lib=null; // the open library
+const others=[]; // other libraries connected for merging: {name, handle, L}
+
+/* ---------- writers and teams (composers + lyricists only) ---------- */
+/* a song shares its show's composers, lyricists and years unless it has its own */
+function sWork(s,it){return lib.works.get(workId((s&&s.work)||(it&&it.work)||''))||{}}
+function sComp(s,w){return list(s&&s.composers).length?list(s.composers):list(w&&w.composers)}
+function sLyr(s,w){return list(s&&s.lyricists).length?list(s.lyricists):list(w&&w.lyricists)}
+function credits(it,s){s=s||{};const w=sWork(s,it);return uniq([...sComp(s,w),...sLyr(s,w)])}
+function teamName(a,b){const T=lib.meta.writerTeams||{};const k1=a+'|'+b,k2=b+'|'+a;if(T[k1])return T[k1];if(T[k2])return T[k2];const B=new Set(lib.meta.bands||[]);const sur=n=>B.has(n)?n:n.replace(/\s+(Jr\.?|Sr\.?|II|III)$/i,'').split(' ').pop();const [x,y]=[a,b].sort();return sur(x)+' and '+sur(y)}
+function teamsOf(c){const out=[];if(c.length===2)out.push(teamName(c[0],c[1]));else{const T=lib.meta.writerTeams||{};Object.entries(T).forEach(([k,n])=>{const m=k.split('|');if(m.every(x=>c.includes(x)))out.push(n)})}return out}
+
+/* ---------- derived view of a file: its own record + its song's details ---------- */
+const VC=new Map(); // id -> derived
+function view(it){let v=VC.get(it.id);if(v&&v._u===it.updated&&v._h===it.fileHash)return v;const s=lib.song(it)||{};const w=lib.works.get(workId(it.work))||{};const c=credits(it,s);
+ const voices=uniq([...list(s.voiceParts),...list(it.parts)]);const years=(s.years&&s.years.length?s.years:(w.years||[])).map(y=>+y.year).filter(Boolean);
+ v={it,s,w,c,teams:teamsOf(c),voices,years,reps:songReps(s),first:firstYear(s,w),decade:decadeOf(firstYear(s,w)),genres:list(s.genres),stype:s.songType||'',_u:it.updated,_h:it.fileHash};
+ v.text=fold([it.work,it.song,it.version,it.type,it.typeOther,it.scope,it.format,it.key,it.range,it.section,it.cut&&it.cut.label,(it.cut&&it.cut.isCut)?'cut':'',it.cut&&it.cut.length?(it.cut.length+' '+(it.cut.unit==='min'?'minute':it.cut.unit)):'',list(it.tags).join(' '),list(it.arrangers).join(' '),it.notes,it.path,Object.values(it.custom||{}).join(' '),
+  c.join(' '),v.teams.join(' '),list(s.sourceTags).join(' '),list(w.sourceTags).join(' '),(s.singers||[]).map(x=>x.character).join(' '),list(w.bookWriters||w.book).join(' '),list(w.sourceAuthors).join(' '),w.sourceMaterial||'',voices.join(' '),v.reps.join(' '),v.genres.join(' '),v.stype,s.characters,s.style,list(s.tags).join(' '),list(s.arrangers).join(' '),list(s.artists).join(' '),list(w.artists).join(' '),years.join(' '),it.personal?'personal':''].join(' '));
+ VC.set(it.id,v);return v}
+
+/* =========================================================================
+   BROWSE
+   ========================================================================= */
+const F={q:'',types:new Set,work:'',writer:'',voices:new Set,reps:new Set,decades:new Set,genres:new Set,stypes:new Set,cut:'',y1:'',y2:'',l1:'',l2:'',share:''};
+function counts(fn){const m=new Map;for(const it of lib.items.values()){for(const k of fn(view(it)))m.set(k,(m.get(k)||0)+1)}return m}
+/* Filter logic: different filters must all match (AND); within one filter, ticked values are alternatives (any of)
+   by default. Rows whose items can have several values offer "all of" instead, e.g. songs in BOTH Comedy and Patter,
+   or (for Type) songs that have BOTH sheet music and a backing track. */
+const FM={types:'any',voices:'any',reps:'any',genres:'any'};try{Object.assign(FM,JSON.parse(localStorage.getItem('libapp.fm')||'{}'))}catch(e){}
+function setOK(set,vals,mode){return mode==='all'?[...set].every(x=>vals.includes(x)):vals.some(x=>set.has(x))}
+function chipRow(title,values,set,note,mk){const g=document.createElement('div');g.className='fg';
+ const tog=mk?' <select class="fmode" title="How to combine the values you tick in this filter"><option value="any"'+(FM[mk]!=='all'?' selected':'')+'>any of</option><option value="all"'+(FM[mk]==='all'?' selected':'')+'>all of</option></select>':' <span class="small mute">(any of)</span>';
+ g.innerHTML='<h3>'+esc(title)+tog+'</h3>'+(note?'<div class="note" style="margin:-2px 0 6px">'+note+'</div>':'')+(mk==='types'&&FM.types==='all'?'<div class="note" style="margin:-2px 0 6px">Shows songs that have a file of every ticked type.</div>':'')+'<div class="chips"></div>';const box=g.querySelector('.chips');
+ if(mk)g.querySelector('.fmode').onchange=e=>{FM[mk]=e.target.value;try{localStorage.setItem('libapp.fm',JSON.stringify(FM))}catch(x){}renderFacets();renderResults()};
+ values.forEach(([v,n])=>{const c=document.createElement('span');c.className='chip'+(set.has(v)?' on':'');c.innerHTML=esc(v)+(n!=null?' <small>'+n+'</small>':'');c.onclick=()=>{set.has(v)?set.delete(v):set.add(v);c.classList.toggle('on');renderResults()};box.appendChild(c)});return g}
+
+function ordered(m,order){const a=[...m.entries()];if(order)a.sort((x,y)=>{const i=order.indexOf(x[0]),j=order.indexOf(y[0]);return (i<0?999:i)-(j<0?999:j)||x[0].localeCompare(y[0])});else a.sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0]));return a}
+function renderFacets(){const fe=$('#facets');fe.innerHTML='';const L=lib.meta.lists;
+ fe.appendChild(chipRow('Type',ordered(counts(v=>[v.it.type==='Other'&&v.it.typeOther?v.it.typeOther:v.it.type]),L.types),F.types,null,'types'));
+ const works=[...new Set([...lib.items.values()].map(i=>i.work).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ const pc=counts(v=>v.c),tc=counts(v=>v.teams);
+ const g=document.createElement('div');g.className='fg';g.innerHTML='<h3>Show and writer</h3><select id="fwork" style="width:100%;margin-bottom:6px"><option value="">Any show</option>'+works.map(w=>'<option'+(F.work===w?' selected':'')+'>'+esc(w)+'</option>').join('')+'</select><select id="fwriter" style="width:100%"><option value="">Any composer, lyricist or team</option><optgroup label="Writing teams">'+[...tc.keys()].sort().map(t=>'<option value="T:'+esc(t)+'"'+(F.writer==='T:'+t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</optgroup><optgroup label="Individual writers">'+[...pc.keys()].sort().map(p=>'<option value="P:'+esc(p)+'"'+(F.writer==='P:'+p?' selected':'')+'>'+esc(p)+'</option>').join('')+'</optgroup></select><div class="note">Composers and lyricists only (never singers). Arrangers are found through the search box.</div>';
+ fe.appendChild(g);$('#fwork').onchange=e=>{F.work=e.target.value;renderResults()};$('#fwriter').onchange=e=>{F.writer=e.target.value;renderResults()};
+ fe.appendChild(chipRow('Voice part',ordered(counts(v=>v.voices),L.voiceParts),F.voices,'"All parts" counts for every part.','voices'));
+ fe.appendChild(chipRow('Rep folder categories',ordered(counts(v=>v.reps),L.repCategories),F.reps,null,'reps'));
+ fe.appendChild(chipRow('Decade',ordered(counts(v=>v.decade?[v.decade]:[]),DECADES),F.decades,'From the first professional premiere only, so a later film doesn\'t count.'));
+ fe.appendChild(chipRow('Genre',ordered(counts(v=>v.genres)),F.genres,null,'genres'));
+ fe.appendChild(chipRow('Solo, duet or group',ordered(counts(v=>v.stype?[v.stype]:[]),L.songTypes),F.stypes));
+ const g2=document.createElement('div');g2.className='fg';g2.innerHTML='<h3>Cuts, length and year</h3><select id="fcut" style="width:100%;margin-bottom:6px"><option value="">Full songs and cuts</option><option value="full">Full songs only</option><option value="cut">Cuts only</option><option value="16">About 16 bars (12–20)</option><option value="32">About 32 bars (26–38)</option><option value="m1">About 1 minute</option><option value="m2">About 2 minutes</option></select><div class="row small">Length <input id="fl1" type="number" min="0" placeholder="from" style="width:70px"> to <input id="fl2" type="number" min="0" placeholder="to" style="width:70px"> seconds</div><div class="row small" style="margin-top:6px">Year <input id="fy1" type="number" placeholder="from" style="width:70px"> to <input id="fy2" type="number" placeholder="to" style="width:70px"></div><div class="note">Year = first professional premiere (a later film or revival doesn\'t count). You can also type a range in the search box, e.g. 1964-1968.</div><select id="fshare" style="width:100%;margin-top:6px"><option value="">Shared and personal items</option><option value="shared">Only items that can be shared</option><option value="personal">Only personal items</option></select>';
+ fe.appendChild(g2);const bind=(id,k)=>{const el=$(id);el.value=F[k];el.oninput=()=>{F[k]=el.value;renderResults()}};bind('#fcut','cut');bind('#fl1','l1');bind('#fl2','l2');bind('#fy1','y1');bind('#fy2','y2');bind('#fshare','share')}
+const inR=(v,lo,hi)=>v!=null&&v!==''&&(lo===''||v>=+lo)&&(hi===''||v<=+hi);
+/* ---------- decades instead of era categories ----------
+   Eras are not rep categories any more. Each song gets one decade from its FIRST professional premiere (its show's
+   first year when it has none of its own), so a later film (Les Mis 2012) never moves it. Decades: Pre-1940s, 1940s
+   ... 2000s, 2010s+. */
+const ERAS=['Golden Age (pre-1960)','Post Golden Age (1960s)','Late 1900s (1970s–90s)','Contemporary (2000s+)'];
+const DECADES=['2010s+','2000s','1990s','1980s','1970s','1960s','1950s','1940s','Pre-1940s'];
+const decadeOf=y=>!y?'':y>=2010?'2010s+':y<1940?'Pre-1940s':Math.floor(y/10)*10+'s';
+function firstYear(s,w){const ys=((s&&s.years&&s.years.length?s.years:(w&&w.years))||[]).map(y=>+y.year).filter(Boolean);return ys.length?Math.min(...ys):null}
+function songReps(s){return list(s&&s.repCategories).filter(x=>!ERAS.includes(x))}
+async function tidyEras(L){if(L.meta.fixes&&L.meta.fixes.noEraReps)return;const ch=[];
+ for(const s of L.songs.values()){const now=songReps(s);if(now.length!==list(s.repCategories).length){ch.push(s.title+' ('+s.work+')');const r=clone(s);r.repCategories=now;await L.saveRec('song',r)}}
+ L.meta.lists.repCategories=(L.meta.lists.repCategories||[]).filter(x=>!ERAS.includes(x));
+ L.meta.fixes=Object.assign(L.meta.fixes||{},{noEraReps:true});await L.saveMeta();
+ if(ch.length)await L.log({action:'catalogue-edit',summary:'Era categories taken out of rep categories (songs are now found by decade of their first year instead), '+ch.length+' songs: '+ch.join(', ')})}
+
+/* ---------- search box: words that name a type, voice part, genre, category or song type act as that filter ----------
+   "contemporary tenor backing track" = Contemporary AND Tenor AND Backing track, instead of matching those words
+   anywhere (a note saying "not a backing track" used to count). A filter word still finds a song or show with it in
+   its name. Any other words must all appear somewhere in the item. */
+const STOP=new Set(['and','rep','repertoire','song','songs','for','with','some','any','i','have','that','a','an']);
+let QP={q:null};
+function queryVocab(){const L=lib.meta.lists,T=new Map;const add=(phr,label,kind,test)=>{phr=fold(phr);if(!phr||phr==='other')return;if(!T.has(phr))T.set(phr,[]);T.get(phr).push({label,kind,test})};
+ const types=uniq([...L.types,...[...lib.items.values()].map(i=>i.type==='Other'&&i.typeOther?i.typeOther:i.type)]).filter(t=>t!=='Other');
+ for(const t of types){const f=v=>(v.it.type==='Other'&&v.it.typeOther?v.it.typeOther:v.it.type)===t;add(t,t,'type',f);add(t+(/sh$/i.test(t)?'es':'s'),t,'type',f)}
+ for(const p of L.voiceParts){if(p==='All parts'||/^Character voice/.test(p))continue;const f=v=>v.voices.includes(p)||v.voices.includes('All parts');add(p,p,'voice part',f);add(p+'s',p,'voice part',f)}
+ add('mezzo','Mezzo-soprano','voice part',v=>v.voices.includes('Mezzo-soprano')||v.voices.includes('All parts'));
+ const genres=uniq([...L.genres,...[...lib.songs.values()].flatMap(s=>list(s.genres))]);for(const g of genres)add(g,g,'genre',v=>v.genres.includes(g));
+ for(const d of DECADES)add(d,d,'decade',v=>v.decade===d);add('2020s','2010s+','decade',v=>v.decade==='2010s+');add('pre 1940','Pre-1940s','decade',v=>v.decade==='Pre-1940s');
+ for(const r of L.repCategories.filter(x=>!ERAS.includes(x))){const f=v=>v.reps.includes(r);add(r,r,'rep category',f);const sh=r.replace(/\s*\(.*\)\s*$/,'');if(sh!==r)add(sh,r,'rep category',f)}
+ for(const st of SONG_TYPES){add(st,st,'solo/duet/group',v=>v.stype===st);add(st+'s',st,'solo/duet/group',v=>v.stype===st)}
+ add('full score','Full score','scope',v=>v.it.scope==='Full score');add('cut','Cuts','cut',v=>!!(v.it.cut&&v.it.cut.isCut));add('cuts','Cuts','cut',v=>!!(v.it.cut&&v.it.cut.isCut));
+ return T}
+function parseQuery(){if(QP.q===F.q&&QP.n===lib.items.size)return QP;let raw=F.q;const ranges=[];
+ raw=raw.replace(/\b((?:1[6-9]|20)\d\d)\s*(?:-|–|—|to)\s*((?:1[6-9]|20)\d\d)\b/gi,(m,a,b)=>{const lo=Math.min(+a,+b),hi=Math.max(+a,+b);ranges.push({phr:a+'-'+b,opts:[{label:lo+'–'+hi,kind:'year range',test:v=>v.first!=null&&v.first>=lo&&v.first<=hi}]});return ' '});
+ let rest=' '+fold(raw)+' ';const V=queryVocab(),terms=[...ranges];
+ for(const phr of [...V.keys()].sort((a,b)=>b.length-a.length)){const k=' '+phr+' ';if(rest.includes(k)){rest=rest.split(k).join(' ');const opts=V.get(phr);terms.push({phr,opts})}}
+ const words=rest.split(' ').filter(w=>w&&!STOP.has(w));
+ /* words of the same kind are alternatives (1970s 1980s = either decade); different kinds must all match */
+ const groups=new Map;for(const t of terms){const k=uniq(t.opts.map(o=>o.kind)).sort().join('|');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(t)}
+ QP={q:F.q,n:lib.items.size,terms,groups:[...groups.entries()],words};return QP}
+
+function termOK(t,v){if(t.opts.some(o=>o.test(v)))return true;const name=' '+fold((v.it.song||'')+' '+(v.it.work||''))+' ';return name.includes(' '+t.phr+' ')}
+function renderQueryNote(){const el=$('#qparse');if(!el)return;if(!F.q.trim()){el.innerHTML='';return}const P=parseQuery();
+ const lab=g=>{const [k,ts]=g;const ls=uniq(ts.flatMap(t=>t.opts.map(o=>o.label)));return '<b>'+esc(ls.join(' or '))+'</b> <span class="mute">('+esc(k.split('|').join(' or '))+')</span>'};
+ el.innerHTML=(P.groups.length?'Must match: '+P.groups.map(lab).join(' <b>and</b> '):'')+(P.words.length?(P.groups.length?' · plus the words ':'Words: ')+'<b>'+esc(P.words.join(' '))+'</b>':'')}
+
+function matches(v){const it=v.it;
+ if(F.q){const P=parseQuery();if(!P.groups.every(([k,ts])=>ts.some(t=>termOK(t,v))))return false;if(!P.words.every(w=>v.text.includes(w)))return false}
+ if(F.types.size&&!F.types.has(it.type==='Other'&&it.typeOther?it.typeOther:it.type))return false;
+ if(F.work&&it.work!==F.work)return false;
+ if(F.writer){const [k,n]=[F.writer.slice(0,2),F.writer.slice(2)];if(k==='T:'&&!v.teams.includes(n))return false;if(k==='P:'&&!v.c.includes(n))return false}
+ if(F.voices.size&&!v.voices.includes('All parts')&&!setOK(F.voices,v.voices,FM.voices))return false;
+ if(F.reps.size&&!setOK(F.reps,v.reps,FM.reps))return false;
+ if(F.decades.size&&!F.decades.has(v.decade))return false;
+ if(F.genres.size&&!setOK(F.genres,v.genres,FM.genres))return false;
+ if(F.stypes.size&&!F.stypes.has(v.stype))return false;
+ const cut=it.cut||{};
+ if(F.cut==='full'&&cut.isCut)return false;if(F.cut==='cut'&&!cut.isCut)return false;
+ if(F.cut==='16'||F.cut==='32'){const b=cut.unit==='bars'?cut.length:null;const [lo,hi]=F.cut==='16'?[12,20]:[26,38];if(!(cut.isCut&&b!=null&&b>=lo&&b<=hi))return false}
+ if(F.cut==='m1'||F.cut==='m2'){const t=cut.unit==='min'?cut.length*60:cut.unit==='sec'?cut.length:null;const sec=t!=null?t:(cut.isCut?it.lengthSec:null);const [lo,hi]=F.cut==='m1'?[45,75]:[105,135];if(!(sec!=null&&sec>=lo&&sec<=hi))return false}
+ if((F.l1!==''||F.l2!=='')&&!inR(it.lengthSec,F.l1,F.l2))return false;
+ if((F.y1!==''||F.y2!=='')&&!(v.first!=null&&inR(v.first,F.y1,F.y2)))return false;
+ if(F.share==='shared'&&it.personal)return false;if(F.share==='personal'&&!it.personal)return false;
+ return true}
+function fileLabel(it){const t=it.type==='Other'&&it.typeOther?it.typeOther:it.type;const bits=[it.version||baseOf(it.path)];if(it.section)bits.push(it.section);if(it.cut&&it.cut.isCut&&it.cut.length)bits.push('cut '+it.cut.length+' '+(it.cut.unit||''));if(it.lengthSec)bits.push(Math.round(it.lengthSec)+' s');return {t,txt:bits.join(' · ')}}
+function yearsTxt(s,w){const ys=(s&&s.years&&s.years.length?s.years:(w&&w.years)||[]);return ys.map(y=>y.year+(y.label&&!/^first professional premiere$/.test(y.label)?' ('+y.label+')':'')).join(' → ')}
+function renderResults(){const out=$('#results');renderQueryNote();const vs=[...lib.items.values()].map(view).filter(matches);
+ const groups=new Map;for(const v of vs){const k=v.it.work+'||'+v.it.song;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(v)}
+ let G=[...groups.values()];if(FM.types==='all'&&F.types.size>1)G=G.filter(g=>[...F.types].every(t=>g.some(v=>(v.it.type==='Other'&&v.it.typeOther?v.it.typeOther:v.it.type)===t)));const srt=$('#sort').value;
+ const yr=g=>Math.min(...g[0].years.concat([9999]));const nw=g=>g.reduce((m,v)=>v.it.updated>m?v.it.updated:m,'');
+ G.sort(srt==='song'?(a,b)=>(a[0].it.song||'').localeCompare(b[0].it.song||''):srt==='year'?(a,b)=>yr(a)-yr(b):srt==='new'?(a,b)=>nw(b).localeCompare(nw(a)):(a,b)=>(a[0].it.work||'').localeCompare(b[0].it.work||'')||(a[0].it.song||'').localeCompare(b[0].it.song||''));
+ $('#count').textContent=G.length+' song'+(G.length==1?'':'s');{const h=F.q?catalogueOnlyMatches(F.q):0;$('#countsub').dataset.extra=h}$('#countsub').innerHTML=esc(vs.length+' file'+(vs.length==1?'':'s')+' of '+lib.items.size)+(+$('#countsub').dataset.extra?' · <button class="link" id="catmore">'+$('#countsub').dataset.extra+' more in the catalogue with no files</button>':'');if($('#catmore'))$('#catmore').onclick=()=>{CAT.tab='song';CAT.sub='list';CAT.q=F.q;CAT.filter='nofiles';CAT.sel=null;CAT.draft=null;CAT.draftOrig=null;go('catalogue')};
+ const max=250;out.innerHTML=G.slice(0,max).map(g=>{const v=g[0],s=v.s;const tags=[...v.voices.map(x=>['v',x]),...v.reps.map(x=>['r',x]),...v.genres.map(x=>['g',x])];
+  g.sort((a,b)=>(a.it.type||'').localeCompare(b.it.type||'')||(a.it.version||'').localeCompare(b.it.version||''));
+  return '<div class="song"><div class="sh"><div class="st"><button class="link sl" data-song="'+v.it.id+'">'+esc(v.it.song||baseOf(v.it.path))+'</button></div><div class="sm">'+esc([v.it.work,v.c.join(', '),v.stype,yearsTxt(s,v.w)].filter(Boolean).join(' · '))+'</div>'+(tags.length?'<div class="tags">'+tags.map(([k,x])=>'<span class="chip static">'+esc(x)+'</span>').join('')+'</div>':'')+'</div>'+
+  g.map(x=>{const L=fileLabel(x.it);return '<div class="file"><span class="ty">'+esc(L.t)+'</span><span class="nm" title="'+esc(x.it.path)+'">'+esc(L.txt)+' <span class="mute small">'+esc(x.it.format||extOf(x.it.path))+'</span> '+(x.it.personal?'<span class="pers">personal</span>':'')+'</span><span class="act"><button class="small" data-open="'+x.it.id+'">Open</button><button class="small" data-det="'+x.it.id+'">Details</button></span></div>'}).join('')+'</div>'}).join('')+(G.length>max?'<p class="note">Showing the first '+max+' songs. Narrow the search to see the rest.</p>':'')+(G.length?'':'<div class="card mute">Nothing matches. Try fewer filters.</div>');
+ out.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openItem(lib.items.get(b.dataset.open)));
+ out.querySelectorAll('[data-det]').forEach(b=>b.onclick=()=>showDetails(lib.items.get(b.dataset.det)));
+ out.querySelectorAll('[data-song]').forEach(b=>b.onclick=()=>showDetails(lib.items.get(b.dataset.song),true))}
+/* ---------- opening files ----------
+   The app runs from a file on the computer, so links it makes to a file only work inside pages it opens itself.
+   Audio, video and pictures open in a small player page written by the app; PDFs open in Chrome's viewer;
+   anything the browser can't show (MuseScore, MIDI...) is downloaded so it opens in its own program. */
+function fileKind(p){const e=extOf(p).toLowerCase();return AUDIO.has(e)?'audio':VIDEO.has(e)?'video':e==='.pdf'?'pdf':/^\.(png|jpe?g|gif|webp)$/.test(e)?'img':'other'}
+async function openItem(it,given){const k=fileKind(it.path),name=baseOf(it.path);const w=k==='other'?null:window.open('','_blank');
+ try{const f=given||await lib.fileOf(it);const url=URL.createObjectURL(f.type?f:new Blob([f],{type:mimeOf(it.path)}));
+  if(k==='other'||!w){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);if(k!=='other')toast('The browser blocked the new tab, so the file was downloaded instead.');return}
+  if(k==='pdf'){w.location.href=url;setTimeout(()=>URL.revokeObjectURL(url),600000);return}
+  const el=k==='audio'?'<audio controls autoplay src="'+url+'" style="width:min(700px,90vw)"></audio>':k==='video'?'<video controls autoplay src="'+url+'" style="max-width:100%;max-height:85vh"></video>':'<img src="'+url+'" style="max-width:100%;max-height:90vh">';
+  w.document.write('<!doctype html><meta charset="utf-8"><title>'+esc(name)+'</title><body style="margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#1e1e1e;color:#eee;font:15px system-ui,sans-serif"><div>'+esc(it.song||name)+(it.work?' <span style="opacity:.6">· '+esc(it.work)+'</span>':'')+'</div>'+el+'<a href="'+url+'" download="'+esc(name)+'" style="color:#9cf;font-size:13px">Download '+esc(name)+'</a></body>');w.document.close();
+  w.addEventListener('pagehide',()=>URL.revokeObjectURL(url))
+ }catch(e){if(w)w.close();toast('Could not open the file: '+e.message+(e.name==='NotFoundError'?' It may have been moved or deleted: try Check library → Scan folders.':''))}}
+function mimeOf(p){const e=extOf(p).toLowerCase();return {'.pdf':'application/pdf','.mp3':'audio/mpeg','.m4a':'audio/mp4','.wav':'audio/wav','.aac':'audio/aac','.ogg':'audio/ogg','.flac':'audio/flac','.mp4':'video/mp4','.m4v':'video/mp4','.mov':'video/quicktime','.webm':'video/webm','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.webp':'image/webp'}[e]||'application/octet-stream'}
+
+/* ---------- read-only pages in the side panel: a song, its show, its characters ---------- */
+const DV={stack:[],cur:null,url:null};
+const itemsOfSong=id=>[...lib.items.values()].filter(i=>songId(i.work,i.song)===id).sort((a,b)=>(a.type||'').localeCompare(b.type||'')||(a.version||'').localeCompare(b.version||''));
+function songRec(id){const s=lib.songs.get(id);if(s)return s;const it=[...lib.items.values()].find(i=>songId(i.work,i.song)===id);return it?{id,work:it.work,title:it.song,_noRec:true}:null}
+function songsOfWork(name){const I=ci(),m=new Map;for(const s of I.songsOf.get(workId(name))||[])m.set(s.id,s);for(const i of lib.items.values())if(i.work===name){const id=songId(i.work,i.song);if(!m.has(id))m.set(id,songRec(id))}return [...m.values()].filter(Boolean)}
+function showDetails(it,quiet){drawerGo('song',songId(it.work,it.song),quiet?{}:{file:it.id},true)}
+function drawerGo(kind,id,opt,fresh){if(fresh)DV.stack=[];else if(DV.cur)DV.stack.push(DV.cur);DV.cur={kind,id,opt:opt||{}};renderDrawer();$('#drawer').scrollTop=0}
+function drawerStop(){const m=$('#dmedia');if(m)m.innerHTML='';if(DV.url){URL.revokeObjectURL(DV.url);DV.url=null}}
+async function playIn(it){drawerStop();try{const f=await lib.fileOf(it);DV.url=URL.createObjectURL(f.type?f:new Blob([f],{type:mimeOf(it.path)}));const v=fileKind(it.path)==='video';
+ $('#dmedia').innerHTML='<div class="card" style="padding:8px 10px;margin:8px 0"><div class="small mute" style="margin-bottom:4px">Playing: '+esc(fileLabel(it).txt||baseOf(it.path))+'</div>'+(v?'<video controls autoplay style="width:100%" src="'+DV.url+'"></video>':'<audio controls autoplay style="width:100%" src="'+DV.url+'"></audio>')+'</div>'}catch(e){toast('Could not play the file: '+e.message)}}
+function renderDrawer(){drawerStop();const d=$('#drawer'),I=ci(),c=DV.cur;
+ const kv=(k,val)=>val!==''&&val!=null&&!(Array.isArray(val)&&!val.length)?'<dt>'+esc(k)+'</dt><dd>'+esc(Array.isArray(val)?val.join(', '):val)+'</dd>':'';
+ const L=(kind,id,txt,cls)=>'<button class="link'+(cls?' '+cls:'')+'" data-dv="'+kind+'|'+esc(id)+'">'+esc(txt)+'</button>';
+ const nfiles=id=>itemsOfSong(id).length,badge=n=>'<span class="badge'+(n?' acc':'')+'">'+(n?n+' file'+(n>1?'s':''):'no files')+'</span>';
+ const workLink=name=>name?(lib.works.has(workId(name))||[...lib.items.values()].some(i=>i.work===name)?L('work',name,name):esc(name)):'';
+ let title='',sub='',btns='',body='';
+ if(c.kind==='song'){const s=songRec(c.id);if(!s){d.innerHTML='<p>Not found.</p>';return}const w=sWork(s),files=itemsOfSong(c.id);
+  title=s.title;sub=[workLink(s.work),esc(uniq([...sComp(s,w),...sLyr(s,w)]).join(', ')),esc(yearsTxt(s,w))].filter(Boolean).join(' · ');
+  if(lib.songs.has(c.id))btns='<button class="small" id="dcat">Edit song in catalogue</button>';
+  body+='<h3>Files ('+files.length+')</h3>'+(files.length?files.map(it=>{const Lb=fileLabel(it),k=fileKind(it.path),cut=it.cut||{},open=c.opt.file===it.id;
+   return '<div class="dfile'+(open?' on':'')+'"><div class="row"><span class="badge">'+esc(Lb.t)+'</span><span style="flex:1">'+esc(it.version||Lb.txt||baseOf(it.path))+' <span class="mute small">'+esc(it.format||extOf(it.path))+'</span>'+(it.personal?' <span class="pers">personal</span>':'')+'</span>'+
+   (k==='audio'||k==='video'?'<button class="small pri" data-play="'+it.id+'">▶ Play</button>':'')+'<button class="small" data-open="'+it.id+'">'+(k==='other'?'Download':'Open')+'</button><button class="small" data-fd="'+it.id+'">'+(open?'Hide':'Details')+'</button></div>'+'<div class="small mute" style="margin-top:2px;word-break:break-all">In the library: '+esc(it.path)+'</div>'+
+   (open?'<dl class="kv">'+kv('Type',it.type==='Other'&&it.typeOther?it.typeOther:it.type)+kv('Scope',it.type==='Sheet music'?it.scope:'')+kv('Version',it.version)+kv('Format',it.format)+kv('Parts',it.parts)+kv('Section',it.section)+kv('Key',it.key)+kv('Range',it.range)+kv('Cut',cut.isCut?[cut.label,cut.length?cut.length+' '+cut.unit:'',cut.start||cut.end?'bars '+cut.start+'–'+cut.end:''].filter(Boolean).join(', ')||'yes':'')+kv('Length',it.lengthSec?Math.round(it.lengthSec)+' seconds':'')+kv('Bars',it.bars)+kv('Pages',it.pages)+kv('Arrangers',it.arrangers)+kv('How obtained',it.howObtained)+kv('Added by',it.addedBy)+kv('Date added',it.dateAdded)+kv('Tags',it.tags)+kv('Notes',it.notes)+Object.entries(it.custom||{}).map(([k,x])=>kv(k,x)).join('')+kv('Sharing',it.personal?'Personal: stays out of shared libraries':'Can be merged into a shared library')+kv('File',it.path)+kv('File ID',it.fileHash?it.fileHash.slice(0,16)+'…':'not worked out yet')+kv('Last change',(it.updated||'')+(it.updatedBy?' by '+it.updatedBy:''))+'</dl><div class="row"><button class="small" data-fedit="'+it.id+'">Edit this file</button><button class="small" data-fdel="'+it.id+'">Delete…</button></div>':'')+'</div>'}).join(''):'<p class="mute">The library has no files for this song yet.</p>');
+  const sing=(s.singers||[]).filter(x=>x.character);
+  if(sing.length){body+='<h3>Sung by</h3><table class="t"><tr><th>Character</th><th>In this song</th><th>Whole show</th></tr>'+sing.map(x=>{const cid=charId(s.work,x.character),ch=lib.characters.get(cid)||{};return '<tr><td>'+L('character',cid,x.character)+(x.part?' <span class="small mute">'+esc(x.part)+'</span>':'')+'</td><td>'+esc(x.range||'')+'</td><td class="small">'+esc([ch.voicePart,ch.vocalRange].filter(Boolean).join(' · '))+'</td></tr>'}).join('')+'</table>';
+   const also=sing.map(x=>{const cid=charId(s.work,x.character),o=(I.sungBy.get(cid)||[]).filter(([t])=>t.id!==s.id);return o.length?'<p class="small"><b>'+esc(x.character)+'</b> also sings: '+o.map(([t])=>L('song',t.id,t.title)+(nfiles(t.id)?'':' <span class="mute">(no files)</span>')).join(', ')+'</p>':''}).join('');if(also)body+=also}
+  else if(s.characters)body+='<h3>Sung by</h3><p>'+esc(s.characters)+'</p>';
+  body+='<h3>About the song</h3><dl class="kv">'+kv('Composers',sComp(s,w))+kv('Lyricists',sLyr(s,w))+kv('Artists',list(s.artists).length?s.artists:list(w.artists))+kv('Arrangers',s.arrangers)+kv('Solo / duet / group',s.songType)+kv('Who can sing it',s.voiceParts)+kv('Traditional voice',s.traditionalVoice)+kv('Range by part',s.rangeByPart)+kv('Rep categories',songReps(s))+kv('Decade',decadeOf(firstYear(s,w)))+kv('Genre',s.genres)+kv('Style',s.style)+kv('Year',yearsTxt(s,w))+kv('Year note',s.yearNote)+kv('Song tags',s.tags)+kv('Source tags',s.sourceTags)+kv('Notes',s.notes)+'</dl>'+(list(s.links).length?'<p class="small">'+list(s.links).map(u=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u.replace(/^https?:\/\/(www\.)?/,'').slice(0,60))+'</a>').join('<br>')+'</p>':'');
+  if(s.work){const more=songsOfWork(s.work).filter(t=>t.id!==s.id).sort((a,b)=>a.title.localeCompare(b.title));if(more.length)body+='<h3>More from '+esc(s.work)+' ('+more.length+')</h3><table class="t">'+more.map(t=>'<tr><td>'+L('song',t.id,t.title)+'</td><td class="small mute">'+esc((t.singers||[]).map(x=>x.character).filter(Boolean).join(', '))+'</td><td style="text-align:right">'+badge(nfiles(t.id))+'</td></tr>').join('')+'</table>'}}
+ if(c.kind==='work'){const name=c.id,w=lib.works.get(workId(name))||{name};title=name;sub=esc([w.kind,(w.years||[]).map(y=>y.year).join(', ')].filter(Boolean).join(' · '));
+  if(lib.works.has(workId(name)))btns='<button class="small" id="dcat">Edit show in catalogue</button>';btns+='<button class="small" id="dbrowse">Show its files in Browse</button>';
+  body+='<dl class="kv">'+kv('Composers',w.composers)+kv('Lyricists',w.lyricists)+kv('Book',list(w.bookWriters).length?w.bookWriters:w.book)+kv('Based on',w.sourceMaterial)+kv('Original source by',w.sourceAuthors)+kv('Year',(w.years||[]).map(y=>y.year+(y.label?' ('+y.label+')':'')).join(', '))+kv('Cast size',w.castSize)+kv('Director',w.director)+kv('Choreographer',w.choreographer)+kv('Tags',w.sourceTags)+kv('Notes',w.notes)+'</dl>';
+  const songs=songsOfWork(name).sort((a,b)=>a.title.localeCompare(b.title)),chars=(I.charsOf.get(workId(name))||[]).slice().sort((a,b)=>a.name.localeCompare(b.name));
+  body+='<h3>Songs ('+songs.length+')</h3>'+(songs.length?'<table class="t">'+songs.map(t=>'<tr><td>'+L('song',t.id,t.title)+'</td><td class="small mute">'+esc((t.singers||[]).map(x=>x.character).filter(Boolean).join(', '))+'</td><td style="text-align:right">'+badge(nfiles(t.id))+'</td></tr>').join('')+'</table>':'<p class="mute">None listed.</p>');
+  if(chars.length)body+='<h3>Characters ('+chars.length+')</h3><table class="t">'+chars.map(ch=>'<tr><td>'+L('character',ch.id,ch.name)+'</td><td class="small mute">'+esc([ch.voicePart,ch.vocalRange,ch.playingAge?'age '+ch.playingAge:''].filter(Boolean).join(' · '))+'</td><td class="small" style="text-align:right">'+(I.sungBy.get(ch.id)||[]).length+' songs</td></tr>').join('')+'</table>'}
+ if(c.kind==='character'){const ch=lib.characters.get(c.id);if(!ch){d.innerHTML='<p>Not found.</p>';return}title=ch.name;sub=workLink(ch.work);btns='<button class="small" id="dcat">Edit character in catalogue</button>';
+  body+='<dl class="kv">'+kv('Voice part',ch.voicePart)+kv('Whole-show range',ch.vocalRange)+kv('Gender',ch.gender)+kv('Playing age',ch.playingAge)+kv('Description',ch.description)+kv('Tags',ch.sourceTags)+kv('Notes',ch.notes)+'</dl>';
+  const sung=I.sungBy.get(ch.id)||[];body+='<h3>Songs ('+sung.length+')</h3>'+(sung.length?'<table class="t"><tr><th>Song</th><th>Range in the song</th><th></th></tr>'+sung.map(([t,x])=>'<tr><td>'+L('song',t.id,t.title)+'</td><td>'+esc(x.range||'')+'</td><td style="text-align:right">'+badge(nfiles(t.id))+'</td></tr>').join('')+'</table>':'<p class="mute">Not in any song yet.</p>')}
+ d.innerHTML='<div class="row">'+(DV.stack.length?'<button class="small" id="dback">← Back</button>':'')+'<span style="flex:1"></span><button class="small" id="dclose">Close</button></div><h2 style="margin:8px 0 2px">'+esc(title)+'</h2><div class="mute">'+sub+'</div><div class="row" style="margin:8px 0">'+btns+'</div><div id="dmedia"></div>'+body;
+ d.classList.add('on');
+ $('#dclose').onclick=()=>{drawerStop();d.classList.remove('on')};if($('#dback'))$('#dback').onclick=()=>{DV.cur=DV.stack.pop();renderDrawer()};
+ if($('#dcat'))$('#dcat').onclick=()=>{drawerStop();d.classList.remove('on');openCat(c.kind==='work'?'work':c.kind,c.kind==='work'?workId(c.id):c.id)};
+ if($('#dbrowse'))$('#dbrowse').onclick=()=>{drawerStop();d.classList.remove('on');F.work=c.id;renderFacets();renderResults();go('browse')};
+ d.querySelectorAll('[data-dv]').forEach(b=>b.onclick=()=>{const i=b.dataset.dv.indexOf('|');drawerGo(b.dataset.dv.slice(0,i),b.dataset.dv.slice(i+1))});
+ d.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>playIn(lib.items.get(b.dataset.play)));
+ d.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openItem(lib.items.get(b.dataset.open)));
+ d.querySelectorAll('[data-fd]').forEach(b=>b.onclick=()=>{c.opt.file=c.opt.file===b.dataset.fd?null:b.dataset.fd;renderDrawer()});
+ d.querySelectorAll('[data-fedit]').forEach(b=>b.onclick=()=>{drawerStop();d.classList.remove('on');startEdit(lib.items.get(b.dataset.fedit))});
+ d.querySelectorAll('[data-fdel]').forEach(b=>b.onclick=()=>deleteItem(lib.items.get(b.dataset.fdel)))}
+
+/* =========================================================================
+   ADD / EDIT - one form for adding new files, cataloguing files already in
+   the folder, and changing or deleting what is in the catalogue.
+   ========================================================================= */
+let FS=null; // form state {mode:'add'|'unlisted'|'edit', it, s, file, orig}
+const blankItem=()=>({schema:1,id:'f-'+rand(12),path:'',type:'Sheet music',typeOther:'',scope:'Single song',work:'',song:'',version:'',format:'',parts:[],section:'',key:'',range:'',cut:{isCut:false,length:null,unit:'',label:'',start:'',end:''},lengthSec:null,bars:null,pages:null,arrangers:[],tags:[],howObtained:'',addedBy:userName(),dateAdded:new Date().toISOString().slice(0,10),notes:'',personal:false,custom:{},fileHash:null,updated:'',updatedBy:''});
+const blankSong=(w,t)=>({schema:1,id:songId(w,t),work:w,title:t,composers:[],lyricists:[],arrangers:[],characters:'',traditionalVoice:'',style:'',songType:'',voiceParts:[],repCategories:[],genres:[],years:[],yearNote:'',rangeByPart:'',tags:[],notes:'',updated:'',updatedBy:''});
+function guessFromName(path){const parts=path.split('/');const name=parts.pop();const e=extOf(name).toLowerCase();const stem=name.slice(0,name.length-e.length);let song=stem,version='';const i=stem.indexOf(' - ');if(i>0){song=stem.slice(0,i);version=stem.slice(i+3)}song=song.replace(/^\d+[A-Z]?\s+/,'');
+ let work='';if((parts[0]==='Musicals'||parts[0]==='Notebashes'||parts[0]==='Pro Shots'||parts[0]==='Scripts')&&parts[1])work=parts[1];
+ let type=AUDIO.has(e)?(/notebash/i.test(path)?'Notebash':'Backing track'):VIDEO.has(e)?'Other':['.docx','.doc'].includes(e)?'Monologue':'Sheet music';
+ const known=[...lib.songs.values()].find(s=>fold(s.title)===fold(song)&&(!work||s.work===work));if(known&&!work)work=known.work;
+ return {song,version,work,type,typeOther:type==='Other'&&VIDEO.has(e)?'Video':'',format:FORMAT_BY_EXT[e]||e.slice(1).toUpperCase(),scope:/^full show/i.test(song)?'Full score':'Single song'}}
+/* ---------- Choral and Other: sorted by artist and album ----------
+   Anything not from a show (the "show" is a placeholder like "(not a musical)", or the work is an album or other
+   non-show work) goes to Choral and Other/<Artist>/<Album>/. The artist comes from the song's Artists field, else
+   the album's Artists; the album folder is only used when the work is a real album. With no artist it stays in
+   Choral and Other/ until one is entered. */
+const NONSHOW_KINDS=new Set(['Album','Other']);
+function otherFolder(it){const name=it.work||'';const w=lib.works.get(workId(name));const pseudo=!name||name.startsWith('(');
+ if(!pseudo&&!(w&&NONSHOW_KINDS.has(w.kind)))return null;
+ const s=lib.song(it)||{};const artist=sanitize(list(s.artists)[0]||list(w&&w.artists)[0]||'');const album=pseudo?'':sanitize(name);
+ return 'Choral and Other/'+(artist?artist+'/':'')+(album&&artist?album+'/':album&&!artist?album+'/':'')}
+function misfiled(){const out=[];for(const it of lib.items.values()){if(FOLDERS[it.type])continue;const f=otherFolder(it);if(f===null)continue;const dir=it.path.slice(0,it.path.lastIndexOf('/')+1);if(dir!==f)out.push([it,f])}return out}
+async function moveToFolder(it,folder){const to=await uniquePath(lib.root,folder+baseOf(it.path));const from=it.path;await moveFile(lib.root,from,to);const r=clone(it);r.path=to;r.updated=nowISO();r.updatedBy=userName();await lib.saveItem(r);VC.delete(it.id);return [from,to]}
+function tidyCard(){const m=misfiled();return '<div class="card"><h2>Choral and Other: files to sort by artist and album ('+m.length+')</h2>'+(m.length?'<p class="note">These files are not from a show, and their artist or album says they belong in a different folder. Moving keeps the file name.</p><table class="t"><tr><th>Now</th><th>Should be in</th><th></th></tr>'+m.map(([it,f])=>'<tr><td class="small">'+esc(it.path)+'</td><td class="small">'+esc(f)+'</td><td style="text-align:right"><button class="small" data-mv="'+it.id+'">Move</button></td></tr>').join('')+'</table><button class="pri" id="mvAll" style="margin-top:8px">Move all</button>':'<p class="mute">Nothing to move. Songs that aren\'t from a show are sorted by the <b>Artists</b> field on the song (or on its album) in the Catalogue; without an artist they stay in Choral and Other.</p>')+'</div>'}
+function wireTidyCard(){const b=$('#checkbox');const run=async list=>{const moved=[];busy('Moving files…',0,list.length);let n=0;for(const [it,f] of list){try{moved.push((await moveToFolder(it,f)).join(' → '))}catch(e){toast('Could not move '+it.path+': '+e.message,6000)}busy('Moving files…',++n,list.length)}busy(false);
+  if(moved.length)await lib.log({action:'move',summary:'Sorted '+moved.length+' file(s) into Choral and Other by artist and album: '+moved.join('; ')});renderCheck();renderResults()};
+ b.querySelectorAll('[data-mv]').forEach(x=>x.onclick=()=>{const it=lib.items.get(x.dataset.mv);run([[it,otherFolder(it)]])});const a=$('#mvAll');if(a)a.onclick=()=>run(misfiled())}
+function destFor(it,ext){const name=sanitize((it.song||'Untitled')+(it.version?' - '+it.version:''))+ext;let f=FOLDERS[it.type];const w=sanitize(it.work);
+ if(!f){const o=otherFolder(it);f=o!==null?o:'Musicals/{work}/'}return f.replace('{work}',w||'Unidentified')+name}
+function startAdd(files){FS={mode:'add',it:blankItem(),s:null,files:files||[],orig:null};if(files&&files[0])applyFileGuess(files[0].name);go('add');renderForm()}
+function startUnlisted(path){const it=blankItem();it.path=path;FS={mode:'unlisted',it,s:null,files:[],orig:null};applyFileGuess(path);go('add');renderForm()}
+function startEdit(it){FS={mode:'edit',it:clone(it),s:clone(lib.song(it)||blankSong(it.work,it.song)),files:[],orig:clone(it),origSong:clone(lib.song(it)||null)};go('add');renderForm()}
+function applyFileGuess(name){const g=guessFromName(name);Object.assign(FS.it,{type:g.type,typeOther:g.typeOther,format:g.format,scope:g.scope});if(!FS.it.song)FS.it.song=g.song;if(!FS.it.version)FS.it.version=g.version;if(!FS.it.work)FS.it.work=g.work;FS.it.personal=FS.it.type==='Self tape';syncSong(true)}
+function syncSong(fill){const it=FS.it;const k=songId(it.work,it.song);const known=lib.songs.get(k);
+ if(known){if(!FS.s||FS.s.id!==k||fill){FS.s=clone(known);FS.known=true}return}
+ if(FS.s&&FS.s.id===k)return;
+ const prev=FS.s,wasKnown=FS.known;FS.known=false;
+ FS.s=prev&&(!wasKnown||FS.mode==='edit')?Object.assign(clone(prev),{id:k,work:it.work,title:it.song}):blankSong(it.work,it.song);
+ if(!list(FS.s.composers).length&&!list(FS.s.lyricists).length){const w=lib.works.get(workId(it.work));if(w){FS.s.composers=list(w.composers);FS.s.lyricists=list(w.lyricists)}}}
+function opts(arr){return arr.map(x=>'<option value="'+esc(x)+'">').join('')}
+function checks(name,values,sel){return '<div class="checks">'+values.map(v=>'<label class="chip'+(sel.includes(v)?' on':'')+'"><input type="checkbox" name="'+name+'" value="'+esc(v)+'" '+(sel.includes(v)?'checked':'')+' hidden>'+esc(v)+'</label>').join('')+'</div>'}
+function people(){const p=new Set;for(const s of lib.songs.values())[...list(s.composers),...list(s.lyricists),...list(s.arrangers)].forEach(x=>p.add(x));for(const i of lib.items.values())list(i.arrangers).forEach(x=>p.add(x));return [...p].sort()}
+function renderForm(){const c=$('#formcard');if(!FS){c.innerHTML='<h2>Add or edit</h2><p>Add new files to the library, catalogue files that are already in the folder, or change and delete what\'s in the catalogue.</p><div class="drop" id="drop">Drop files here, or <button class="link" id="pick">choose files</button> to add.<div class="note">Files you add are copied into the right folder and named <i>Song - Version</i>.</div></div><p class="note" style="margin-top:12px">To edit or delete something, find it in <b>Browse and search</b>, open <b>Details</b> and choose <b>Edit</b>. Files already in the folder but missing from the catalogue are listed under <b>Check library</b>.</p>';bindDrop();return}
+ const it=FS.it,s=FS.s||blankSong(it.work,it.song),L=lib.meta.lists;const cut=it.cut||(it.cut={isCut:false});
+ const works=[...new Set([...lib.works.values()].map(w=>w.name).concat([...lib.items.values()].map(i=>i.work)).filter(Boolean))].sort();
+ const songsOf=[...lib.songs.values()].filter(x=>!it.work||x.work===it.work).map(x=>x.title).sort();
+ const cf=lib.meta.customFields||[];const extra=Object.keys(it.custom||{}).filter(k=>!cf.some(f=>f.name===k));
+ 
+ const title=FS.mode==='edit'?'Edit: '+(FS.orig.song||baseOf(FS.orig.path)):FS.mode==='unlisted'?'Add to the catalogue: '+baseOf(it.path):'Add to the library';
+ c.innerHTML='<div class="row"><h2 style="margin:0;flex:1">'+esc(title)+'</h2>'+(FS.mode!=='add'?'<button id="fprev">Open file</button>':'')+'<button id="fcancel">Cancel</button><button class="pri" id="fsave">Save</button></div>'+
+ (FS.mode==='add'?'<div class="sect"><h3>File</h3>'+(FS.files.length?'<div>'+FS.files.map((f,i)=>esc(f.name)+' <span class="mute small">('+Math.round(f.size/1024)+' KB)</span> <button class="link" data-prev="'+i+'">open</button>').join('<br>')+'</div>'+(FS.files.length>1?'<div class="note">All '+FS.files.length+' files get the details below, and each takes its song and version from its own file name if those are left blank. For files of different songs, adding them one at a time gives better details.</div>':''):'<div class="drop" id="drop">Drop a file here, or <button class="link" id="pick">choose a file</button>.</div>')+'</div>':'<div class="note">File: '+esc(it.path)+'</div>')+
+ '<div class="sect"><h3>What it is</h3><div class="grid2"><label class="f">Type<select id="x_type">'+L.types.map(t=>'<option'+(it.type===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'+
+ '<label class="f '+(it.type==='Other'?'':'hide')+'" id="w_typeOther">Name the type<input id="x_typeOther" value="'+esc(it.typeOther)+'" placeholder="e.g. Rehearsal video, Dance reel"></label>'+
+ '<label class="f '+(it.type==='Sheet music'?'':'hide')+'" id="w_scope">Scope<select id="x_scope">'+L.scopes.map(t=>'<option'+(it.scope===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'+
+ '<label class="f">Show / work<input id="x_work" list="dl_works" value="'+esc(it.work)+'" placeholder="e.g. Les Miserables, or (not a musical)"></label><label class="f">Song<input id="x_song" list="dl_songs" value="'+esc(it.song)+'"></label>'+
+ '<label class="f">Version<input id="x_version" list="dl_versions" value="'+esc(it.version)+'" placeholder="Piano-Vocal, Backing Track, Cut 1 Min…"></label><label class="f">Format<input id="x_format" list="dl_formats" value="'+esc(it.format)+'"></label></div>'+
+ '<div id="knownbox">'+(FS.known?'<div class="known">Known song: its details below come from the catalogue. Changes to them apply to every file of this song.</div>':(it.song?'<div class="note">New song: it will be added to the catalogue.</div>':''))+'</div>'+
+ '<datalist id="dl_works">'+opts(works)+'</datalist><datalist id="dl_songs">'+opts(songsOf)+'</datalist><datalist id="dl_versions">'+opts(L.versions)+'</datalist><datalist id="dl_formats">'+opts(L.formats)+'</datalist><datalist id="dl_people">'+opts(people())+'</datalist><datalist id="dl_genres">'+opts(L.genres)+'</datalist><datalist id="dl_how">'+opts(L.howObtained)+'</datalist></div>'+
+ '<div class="sect"><h3>Song details <span class="mute small">(shared by every file of this song)</span></h3><div class="grid2"><label class="f">Composers<input id="s_composers" list="dl_people" value="'+esc(list(s.composers).join(', '))+'"></label><label class="f">Lyricists<input id="s_lyricists" list="dl_people" value="'+esc(list(s.lyricists).join(', '))+'"></label><label class="f">Artists (songs not from a show)<input id="s_artists" list="dl_people" value="'+esc(list(s.artists).join(', '))+'" placeholder="e.g. Michael Bublé"></label><label class="f">Arrangers (of the song)<input id="s_arrangers" list="dl_people" value="'+esc(list(s.arrangers).join(', '))+'"></label>'+
+ '<label class="f">Solo, duet or group<select id="s_songType"><option value=""></option>'+L.songTypes.map(t=>'<option'+(s.songType===t?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label><label class="f">Sung by (characters)<input id="s_characters" value="'+esc(s.characters)+'"></label><label class="f">Genres<input id="s_genres" list="dl_genres" value="'+esc(list(s.genres).join(', '))+'"></label>'+
+ '<label class="f">Range by part / whole-show range<input id="s_rangeByPart" value="'+esc(s.rangeByPart)+'" placeholder="e.g. Javert: B2–A4"></label></div>'+
+ '<h3>Who can sing it</h3>'+checks('s_voiceParts',L.voiceParts,list(s.voiceParts))+'<h3>Rep folder categories</h3>'+checks('s_repCategories',L.repCategories,list(s.repCategories))+
+ '<h3>Year (first professional premiere; one line per version)</h3>'+yearsHTML('s',s.years,'label, e.g. stage, film')+
+ '<div class="grid2" style="margin-top:8px"><label class="f">Song tags<input id="s_tags" value="'+esc(list(s.tags).join(', '))+'"></label><label class="f">Song notes<input id="s_notes" value="'+esc(s.notes)+'"></label></div></div>'+
+ '<div class="sect"><h3>This file</h3><div class="grid2"><label class="f">Key<input id="x_key" value="'+esc(it.key)+'"></label><label class="f">Range in this file<input id="x_range" value="'+esc(it.range)+'" placeholder="e.g. C3–A4" title="Each file keeps its own range. To change the whole-show range too, edit Range by part above."></label>'+
+ '<label class="f">Parts (notebashes, part files)<input id="x_parts" value="'+esc(list(it.parts).join(', '))+'" placeholder="e.g. Alto"></label><label class="f">Section<input id="x_section" value="'+esc(it.section)+'" placeholder="e.g. Bars 44-86"></label>'+
+ '<label class="f">Arrangers (of this version)<input id="x_arrangers" list="dl_people" value="'+esc(list(it.arrangers).join(', '))+'"></label><label class="f">How obtained<input id="x_howObtained" list="dl_how" value="'+esc(it.howObtained)+'"></label>'+
+ '<label class="f">Length (seconds)<input id="x_lengthSec" type="number" value="'+esc(it.lengthSec==null?'':it.lengthSec)+'"></label><label class="f">Bars<input id="x_bars" type="number" value="'+esc(it.bars==null?'':it.bars)+'"></label><label class="f">Pages<input id="x_pages" type="number" value="'+esc(it.pages==null?'':it.pages)+'"></label>'+
+ '<label class="f">Added by<input id="x_addedBy" value="'+esc(it.addedBy)+'"></label><label class="f">Date added<input id="x_dateAdded" value="'+esc(it.dateAdded)+'"></label></div>'+
+ '<label class="chip'+(cut.isCut?' on':'')+'" style="margin-top:10px"><input type="checkbox" id="x_isCut" '+(cut.isCut?'checked':'')+' hidden>This is a cut</label>'+
+ '<div class="grid2 '+(cut.isCut?'':'hide')+'" id="w_cut" style="margin-top:8px"><label class="f">Cut length<input id="x_cutLength" type="number" step="0.5" value="'+esc(cut.length==null?'':cut.length)+'"></label><label class="f">Measured in<select id="x_cutUnit"><option value=""></option>'+L.cutUnits.map(u=>'<option'+(cut.unit===u?' selected':'')+'>'+u+'</option>').join('')+'</select></label><label class="f">Start bar<input id="x_cutStart" value="'+esc(cut.start||'')+'"></label><label class="f">End bar<input id="x_cutEnd" value="'+esc(cut.end||'')+'"></label><label class="f">Cut label<input id="x_cutLabel" value="'+esc(cut.label||'')+'" placeholder="e.g. 16 bar cut, Selective cut"></label></div>'+
+ '<div class="grid2" style="margin-top:8px"><label class="f">Tags<input id="x_tags" value="'+esc(list(it.tags).join(', '))+'"></label><label class="f">Notes<textarea id="x_notes">'+esc(it.notes)+'</textarea></label></div>'+
+ '<label class="chip'+(it.personal?' on':'')+'" style="margin-top:8px"><input type="checkbox" id="x_personal" '+(it.personal?'checked':'')+' hidden>Personal: keep out of shared libraries</label><div class="note">Self tapes are personal unless you untick this.</div></div>'+
+ '<div class="sect"><h3>Your own fields</h3><div class="note">Fields you add here are offered again, with your earlier answers, next time.</div><div class="grid2" id="customs">'+cf.map((f,i)=>'<label class="f">'+esc(f.name)+'<input data-cf="'+esc(f.name)+'" list="dl_cf'+i+'" value="'+esc((it.custom||{})[f.name]||'')+'"><datalist id="dl_cf'+i+'">'+opts(f.values||[])+'</datalist></label>').join('')+extra.map(k=>'<label class="f">'+esc(k)+'<input data-cf="'+esc(k)+'" value="'+esc(it.custom[k])+'"></label>').join('')+'</div>'+
+ '<div class="row" style="margin-top:8px"><input id="newcfN" placeholder="New field name"><input id="newcfV" placeholder="Value"><button class="small" id="newcfB">Add field</button></div></div>'+
+ '<div class="sect"><h3>Where the file goes</h3>'+(FS.mode==='add'?'<label class="f">Path in the library<input id="x_path" value="'+esc(it.path||'')+'" placeholder="worked out from the details"></label><div class="note">Worked out from type, show, song and version. Change it if you like. If a file already has that name, ", Copy B" is added.</div>':'<div class="note">'+esc(it.path)+'</div>'+'<label class="chip'+(FS.mode==='unlisted'&&/^_Inbox\//.test(it.path)?' on':'')+'"><input type="checkbox" id="x_rename" hidden '+(FS.mode==='unlisted'&&/^_Inbox\//.test(it.path)?'checked':'')+'>'+(FS.mode==='unlisted'?'Move and rename the file into its show folder':'Rename and move the file to match the new details')+'</label>')+'</div>'+
+ '<div class="row" style="margin-top:16px;justify-content:flex-end"><button id="fcancel2">Cancel</button><button class="pri" id="fsave2">Save</button></div>';
+ bindDrop();
+ c.querySelectorAll('label.chip input[type=checkbox]').forEach(cb=>cb.onchange=()=>{cb.parentElement.classList.toggle('on',cb.checked);if(cb.id==='x_isCut')$('#w_cut').classList.toggle('hide',!cb.checked)});
+ $('#x_type').onchange=e=>{if(FS.saving)return;readForm();it.type=e.target.value;if(it.type==='Self tape')it.personal=true;renderForm()};
+ const re=()=>{if(FS.saving)return;readForm();syncSong(false);renderForm()};
+ $('#x_work').onchange=re;$('#x_song').onchange=()=>{if(FS.saving)return;readForm();syncSong(true);renderForm()};
+ ['#fsave','#fsave2'].forEach(id=>$(id).addEventListener('mousedown',()=>{FS.saving=true}));
+ $('#newcfB').onclick=()=>{const n=$('#newcfN').value.trim();if(!n)return;readForm();it.custom=it.custom||{};it.custom[n]=$('#newcfV').value;renderForm()};
+ const upd=()=>{if(FS.mode==='add'){const p=$('#x_path');if(p&&!p.dataset.touched){readForm(true);p.value=destFor(it,extOf(FS.files[0]?FS.files[0].name:'')||'.pdf')}}};
+ ['#x_work','#x_song','#x_version','#x_type'].forEach(s=>{const el=$(s);el&&el.addEventListener('input',upd)});const p=$('#x_path');if(p){p.oninput=()=>p.dataset.touched=1;if(!it.path)upd()}
+ if($('#fprev'))$('#fprev').onclick=()=>openItem(FS.mode==='edit'?FS.orig:FS.it);c.querySelectorAll('[data-prev]').forEach(b=>b.onclick=()=>{const f=FS.files[+b.dataset.prev];openItem({path:f.name,song:f.name,work:''},f)});
+ $('#fcancel').onclick=$('#fcancel2').onclick=()=>{FS=null;renderForm();go('browse')};$('#fsave').onclick=$('#fsave2').onclick=saveForm}
+function bindDrop(){const d=$('#drop');if(!d)return;const pick=$('#pick');if(pick)pick.onclick=()=>{const i=document.createElement('input');i.type='file';i.multiple=!FS;i.onchange=()=>{const fs=[...i.files];if(!fs.length)return;if(FS){FS.files=fs;applyFileGuess(fs[0].name);renderForm()}else startAdd(fs)};i.click()};
+ d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();d.classList.remove('over');const fs=[...e.dataTransfer.files];if(!fs.length)return;if(FS){FS.files=fs;applyFileGuess(fs[0].name);renderForm()}else startAdd(fs)}}
+const num=v=>v===''||v==null?null:+v;
+function readForm(light){const it=FS.it,s=FS.s||(FS.s=blankSong(it.work,it.song));const g=id=>{const el=$('#'+id);return el?el.value.trim():undefined};
+ for(const k of ['type','typeOther','scope','work','song','version','format','key','range','section','howObtained','addedBy','dateAdded']){const v=g('x_'+k);if(v!==undefined)it[k]=v}
+ if(light)return;readItemFields();readSongFields()}
+function readItemFields(){const it=FS.it;const g=id=>{const el=$('#'+id);return el?el.value.trim():undefined};
+ it.parts=list(g('x_parts'));it.arrangers=list(g('x_arrangers'));it.tags=list(g('x_tags'));it.notes=($('#x_notes')||{}).value||'';it.lengthSec=num(g('x_lengthSec'));it.bars=num(g('x_bars'));it.pages=num(g('x_pages'));it.personal=!!($('#x_personal')||{}).checked;
+ it.cut={isCut:!!($('#x_isCut')||{}).checked,length:num(g('x_cutLength')),unit:g('x_cutUnit')||'',label:g('x_cutLabel')||'',start:g('x_cutStart')||'',end:g('x_cutEnd')||''};
+ it.custom={};$$('[data-cf]').forEach(el=>{if(el.value.trim())it.custom[el.dataset.cf]=el.value.trim()});
+ if($('#x_path'))it.path=$('#x_path').value.trim()}
+function readSongFields(){const it=FS.it,s=FS.s||(FS.s=blankSong(it.work,it.song));const g=id=>{const el=$('#'+id);return el?el.value.trim():undefined};
+ s.composers=list(g('s_composers'));s.lyricists=list(g('s_lyricists'));s.arrangers=list(g('s_arrangers'));s.artists=list(g('s_artists'));s.songType=g('s_songType')||'';s.characters=g('s_characters')||'';s.genres=list(g('s_genres'));s.rangeByPart=g('s_rangeByPart')||'';s.tags=list(g('s_tags'));s.notes=g('s_notes')||'';
+ s.voiceParts=$$('input[name=s_voiceParts]:checked').map(x=>x.value);s.repCategories=$$('input[name=s_repCategories]:checked').map(x=>x.value);
+ s.years=readYears('s')}
+function diff(a,b){const ch={};const ks=new Set([...Object.keys(a||{}),...Object.keys(b||{})]);for(const k of ks){if(['updated','updatedBy','fileHash'].includes(k))continue;const x=stable((a||{})[k]),y=stable((b||{})[k]);if(x!==y)ch[k]=[(a||{})[k]??null,(b||{})[k]??null]}return ch}
+async function saveForm(){
+ // If the show or song name was just changed, the song details on screen belong to the old song: pick up the right song instead of copying them over.
+ const sidBefore=FS.s?FS.s.id:null;readForm(true);const sidNow=songId(FS.it.work,FS.it.song);readItemFields();if(sidBefore===sidNow)readSongFields();else syncSong(true);
+ const it=FS.it,s=FS.s;FS.saving=false;
+ if(FS.mode==='add'&&!FS.files.length){toast('Choose a file to add first.');return}
+ if(!it.song&&!(FS.mode==='add'&&FS.files.length>1)){toast('Give the song (or item) a name.');return}
+ if(!userName()){const n=prompt('Your name, for the change log:');if(n)setUserName(n.trim());renderWho()}
+ const who=userName()||'someone',when=nowISO();
+ try{
+  if(FS.mode==='add'){busy('Adding to the library…');const added=[];
+   for(const [i,f] of FS.files.entries()){const rec=clone(it);if(FS.files.length>1){rec.id='f-'+rand(12);const g=guessFromName(f.name);if(!rec.song)rec.song=g.song;rec.version=rec.version||g.version}
+    const hash=await sha256(f);const dup=[...lib.items.values()].find(x=>x.fileHash===hash);
+    if(dup){const r=await ask('This exact file is already here','<p><b>'+esc(f.name)+'</b> is the same file as <b>'+esc(dup.path)+'</b>.</p>',[{label:'Skip it',value:'skip'},{label:'Add it anyway',value:'add',pri:1}]);if(r.value==='skip')continue}
+    rec.format=rec.format||FORMAT_BY_EXT[extOf(f.name).toLowerCase()]||'';if(rec.lengthSec==null&&(AUDIO.has(extOf(f.name).toLowerCase())||VIDEO.has(extOf(f.name).toLowerCase())))rec.lengthSec=await mediaLength(f);
+    let dest=(FS.files.length===1&&it.path)?it.path:destFor(rec,extOf(f.name));dest=await uniquePath(lib.root,dest);busy('Copying '+f.name+'…',i,FS.files.length);
+    await writeFile(lib.root,dest,f);rec.path=dest;rec.fileHash=hash;rec.updated=when;rec.updatedBy=who;await lib.saveItem(rec);added.push(rec)}
+   if(added.length){await saveSongAndWork(added[0],s,when,who);await rememberCustom(it.custom);await lib.log({action:'add',ids:added.map(x=>x.id),summary:'Added '+added.map(x=>x.path).join(', ')})}
+   busy(false);toast(added.length?'Added '+added.length+' file'+(added.length>1?'s':'')+'.':'Nothing added.')}
+  else if(FS.mode==='unlisted'){busy('Adding to the catalogue…');if($('#x_rename')&&$('#x_rename').checked){const np=await uniquePath(lib.root,destFor(it,extOf(it.path)));if(np!==it.path){await moveFile(lib.root,it.path,np);it.path=np}}const f=await lib.fileOf(it);it.fileHash=await sha256(f);if(it.lengthSec==null&&(AUDIO.has(extOf(it.path).toLowerCase())||VIDEO.has(extOf(it.path).toLowerCase())))it.lengthSec=await mediaLength(f);
+   it.updated=when;it.updatedBy=who;await lib.saveItem(it);await saveSongAndWork(it,s,when,who);await rememberCustom(it.custom);await lib.log({action:'add',ids:[it.id],summary:'Catalogued '+it.path});busy(false);toast('Added to the catalogue.')}
+  else{busy('Saving changes…');const orig=FS.orig;
+   if($('#x_rename')&&$('#x_rename').checked){const np=await uniquePath(lib.root,destFor(it,extOf(orig.path)));if(np!==orig.path){await moveFile(lib.root,orig.path,np);it.path=np}}
+   const ch=diff(orig,it);const sch=diff(FS.origSong||{},s);
+   if(Object.keys(ch).length){it.updated=when;it.updatedBy=who;await lib.saveItem(it)}
+   const sChanged=await saveSongAndWork(it,s,when,who);await rememberCustom(it.custom);
+   if(Object.keys(ch).length||sChanged)await lib.log({action:'edit',ids:[it.id],path:it.path,changes:ch,songChanges:sChanged?sch:undefined,summary:'Edited '+(it.song||it.path)+(sChanged?' (and its song details)':'')});
+   busy(false);toast(Object.keys(ch).length||sChanged?'Saved.':'No changes to save.')}
+ }catch(e){busy(false);console.error(e);toast('Could not save: '+e.message,6000);return}
+ VC.clear();FS=null;renderForm();renderFacets();renderResults();go('browse')}
+async function saveSongAndWork(it,s,when,who){if(!it.song)return false;const id=songId(it.work,it.song);const prev=lib.songs.get(id);const rec=Object.assign(prev?clone(prev):blankSong(it.work,it.song),clone(s),{id,work:it.work,title:it.song});
+ let changed=false;if(!prev||Object.keys(diff(prev,rec)).length){rec.updated=when;rec.updatedBy=who;await lib.saveSong(rec);changed=true}
+ if(it.work&&!lib.works.has(workId(it.work))){await lib.saveWork({schema:1,id:workId(it.work),name:it.work,kind:it.work.startsWith('(')?'Other':'Musical',years:[],composers:list(s.composers),lyricists:list(s.lyricists),book:[],director:'',choreographer:'',notes:'',updated:when,updatedBy:who})}
+ return changed}
+async function rememberCustom(custom){let ch=false;const cf=lib.meta.customFields;for(const [k,v] of Object.entries(custom||{})){let f=cf.find(x=>x.name===k);if(!f){f={name:k,values:[]};cf.push(f);ch=true}if(v&&!f.values.includes(v)){f.values.push(v);ch=true}}if(ch)await lib.saveMeta()}
+function mediaLength(file){return new Promise(res=>{const a=document.createElement(VIDEO.has(extOf(file.name||'').toLowerCase())?'video':'audio');a.preload='metadata';const u=URL.createObjectURL(file);const done=v=>{URL.revokeObjectURL(u);res(v)};a.onloadedmetadata=()=>done(isFinite(a.duration)?Math.round(a.duration):null);a.onerror=()=>done(null);setTimeout(()=>done(null),6000);a.src=u})}
+async function deleteItem(it){const r=await ask('Delete '+(it.song||baseOf(it.path))+'?','<p>'+esc(it.path)+'</p><p class="note">Moving the file to <b>_Removed</b> keeps it safe in case it is wanted back. The deletion is written to the change log.</p>',[{label:'Cancel',value:'no'},{label:'Remove from catalogue only',value:'record'},{label:'Remove and move the file to _Removed',value:'move',pri:1}]);
+ if(r.value==='no')return;try{busy('Deleting…');if(r.value==='move'&&await exists(lib.root,it.path)){const dest=await uniquePath(lib.root,'_Removed/'+it.path);await moveFile(lib.root,it.path,dest)}await lib.deleteItem(it.id);await lib.log({action:'delete',ids:[it.id],path:it.path,record:it,summary:'Deleted '+it.path+(r.value==='move'?' (file moved to _Removed)':' (file left in place)')});busy(false);toast('Deleted.');$('#drawer').classList.remove('on');VC.delete(it.id);renderFacets();renderResults()}catch(e){busy(false);toast('Could not delete: '+e.message,6000)}}
+
+/* =========================================================================
+   CHECK LIBRARY - files missing from the catalogue, records whose file is
+   gone, file IDs (content hashes) and exact duplicates.
+   ========================================================================= */
+let CHK=null;
+function renderCheck(){const b=$('#checkbox');const missingHash=[...lib.items.values()].filter(i=>!i.fileHash).length;
+ const dup=new Map;for(const i of lib.items.values())if(i.fileHash){if(!dup.has(i.fileHash))dup.set(i.fileHash,[]);dup.get(i.fileHash).push(i)}const dups=[...dup.values()].filter(a=>a.length>1);
+ b.innerHTML='<div class="card"><h2>Check library</h2><p>Compares the folders with the catalogue.</p><div class="row"><button class="pri" id="scanB">Scan folders</button><button id="hashB" '+(missingHash?'':'disabled')+'>Work out file IDs ('+missingHash+' missing)</button></div><p class="note">A file ID is a fingerprint of the file\'s contents. Two different copies of a song (say a bought PDF and a scan) get different IDs, so both are kept; an exact duplicate gets the same ID. Working them out reads every file once, which can take a while on Google Drive.</p></div>'+
+ (CHK?'<div class="card"><h2>Files not in the catalogue ('+CHK.unlisted.length+')</h2>'+(CHK.unlisted.length?'<table class="t"><tr><th>File</th><th></th></tr>'+CHK.unlisted.map(p=>'<tr><td>'+esc(p)+'</td><td style="text-align:right;white-space:nowrap"><button class="small" data-op="'+esc(p)+'">Open</button> <button class="small" data-cat="'+esc(p)+'">Add to catalogue</button></td></tr>').join('')+'</table>':'<p class="ok">Every file is in the catalogue.</p>')+'</div>'+
+ '<div class="card"><h2>Catalogue entries whose file is missing ('+CHK.missing.length+')</h2>'+(CHK.missing.length?'<table class="t">'+CHK.missing.map(i=>'<tr><td>'+esc(i.path)+'</td><td style="text-align:right"><button class="small" data-edit="'+i.id+'">Edit</button> <button class="small" data-rm="'+i.id+'">Remove entry</button></td></tr>').join('')+'</table>':'<p class="ok">Every catalogue entry has its file.</p>')+'</div>':'')+
+ tidyCard()+'<div class="card"><h2>Exact duplicates ('+dups.length+')</h2>'+(dups.length?dups.map(a=>'<div style="margin-bottom:8px">'+a.map(i=>'<div class="row"><span style="flex:1">'+esc(i.path)+'</span><button class="small" data-det="'+i.id+'">Details</button></div>').join('')+'</div>').join(''):'<p class="mute">None found'+(missingHash?' so far (work out file IDs first)':'')+'.</p>')+'</div>';
+ $('#scanB').onclick=scan;$('#hashB').onclick=hashAll;wireTidyCard();
+ b.querySelectorAll('[data-cat]').forEach(x=>x.onclick=()=>startUnlisted(x.dataset.cat));
+ b.querySelectorAll('[data-op]').forEach(x=>x.onclick=()=>openItem({path:x.dataset.op,song:baseOf(x.dataset.op),work:''}));
+ b.querySelectorAll('[data-edit]').forEach(x=>x.onclick=()=>startEdit(lib.items.get(x.dataset.edit)));
+ b.querySelectorAll('[data-det]').forEach(x=>x.onclick=()=>showDetails(lib.items.get(x.dataset.det)));
+ b.querySelectorAll('[data-rm]').forEach(x=>x.onclick=async()=>{const it=lib.items.get(x.dataset.rm);await lib.deleteItem(it.id);await lib.log({action:'delete',ids:[it.id],path:it.path,record:it,summary:'Removed catalogue entry for missing file '+it.path});CHK.missing=CHK.missing.filter(i=>i.id!==it.id);renderCheck();renderFacets();renderResults()})}
+async function scan(){busy('Scanning folders…');const found=new Set;let n=0;try{for await(const [p] of walk(lib.root)){found.add(p);if(++n%50===0)busy('Scanning folders…',0,0,n+' files so far')}}catch(e){busy(false);toast('Scan failed: '+e.message);return}
+ const known=new Set([...lib.items.values()].map(i=>i.path));CHK={unlisted:[...found].filter(p=>!known.has(p)).sort(),missing:[...lib.items.values()].filter(i=>!found.has(i.path)).sort((a,b)=>a.path.localeCompare(b.path))};busy(false);renderCheck()}
+async function hashAll(){const todo=[...lib.items.values()].filter(i=>!i.fileHash);let fails=0;await pool(todo,4,async it=>{try{await lib.ensureHash(it)}catch(e){fails++}},(d,t)=>busy('Working out file IDs…',d,t));busy(false);toast('File IDs done'+(fails?' ('+fails+' files could not be read)':'')+'.');renderCheck()}
+
+/* =========================================================================
+   MERGE AND SHARE - connect another library (shared or personal), push your
+   items into it and pick what to pull back.
+   ========================================================================= */
+let MG=null; // {o (other entry), push:[], pull:[], conf:[], same:n}
+async function connectOther(handle){if(!handle){try{handle=await window.showDirectoryPicker({id:'other',mode:'readwrite'})}catch(e){return}}
+ if(await handle.queryPermission?.({mode:'readwrite'})!=='granted'&&handle.requestPermission){if(await handle.requestPermission({mode:'readwrite'})!=='granted'){toast('Permission was not given.');return}}
+ if(handle.isSameEntry&&await handle.isSameEntry(lib.root)){toast('That is the library you have open. Choose the other one.');return}
+ let L;if(await Library.isLibrary(handle)){L=new Library(handle);busy('Reading '+handle.name+'…');await L.load((d,t)=>busy('Reading '+handle.name+'…',d,t));busy(false)}
+ else{const r=await ask('Set up a new library here?','<p>The folder <b>'+esc(handle.name)+'</b> isn\'t a library yet.</p><label class="f">Name<input name="name" value="'+esc(handle.name)+'"></label><label class="f" style="margin-top:8px">Kind<select name="kind"><option value="shared">Shared library (for a group)</option><option value="personal">Personal library (just me)</option></select></label><label class="row" style="margin-top:8px"><input type="checkbox" name="cat" checked> Start with the song and show catalogue from '+esc(lib.meta.name)+' (no files), so autofill works straight away</label>',[{label:'Cancel',value:false},{label:'Set it up',value:true,pri:1}]);
+  if(!r.value)return;busy('Setting up…');L=await Library.create(handle,{name:r.form.name,kind:r.form.kind,from:r.form.cat?lib:null});busy(false)}
+ let o=others.find(x=>x.name===L.meta.name&&x.handle.name===handle.name);if(!o){o={name:L.meta.name,handle,L};others.push(o)}else{o.L=L;o.handle=handle}
+ await idb.set('others',others.map(x=>({name:x.name,handle:x.handle})));await compare(o)}
+async function compare(o){const A=lib,B=o.L;const all=[...A.items.values(),...B.items.values()];const need=[];for(const it of A.items.values())if(!it.fileHash)need.push([A,it]);for(const it of B.items.values())if(!it.fileHash)need.push([B,it]);
+ if(need.length){let fails=0;await pool(need,4,async([L,it])=>{try{await L.ensureHash(it)}catch(e){fails++}},(d,t)=>busy('Working out file IDs so the libraries can be compared…',d,t));busy(false)}
+ const hashA=new Map,hashB=new Map;for(const i of A.items.values())if(i.fileHash)hashA.set(i.fileHash,i);for(const i of B.items.values())if(i.fileHash)hashB.set(i.fileHash,i);
+ const push=[],pull=[],conf=[],personal=[];let same=0;
+ for(const a of A.items.values()){const b=B.items.get(a.id);
+  if(!b){if(a.fileHash&&hashB.has(a.fileHash)){same++;continue}(a.personal?personal:push).push({a,sel:!a.personal});continue}
+  if(a.fileHash===b.fileHash&&await dataHash(a)===await dataHash(b)){same++;continue}
+  const newer=(a.updated||'')>=(b.updated||'')?'mine':'theirs';conf.push({a,b,newer,fileDiff:a.fileHash!==b.fileHash,choice:newer==='mine'?(a.personal?'skip':'push'):'pull'})}
+ for(const b of B.items.values()){if(A.items.has(b.id))continue;if(b.fileHash&&hashA.has(b.fileHash))continue;if(b.personal)continue;pull.push({b,sel:false})}
+ MG={o,push,pull,conf,personal,same,showPers:false,pq:''};renderMerge()}
+function renderMerge(){const box=$('#mergebox');
+ const conn='<div class="card"><h2>Merge and share</h2><p>Connect another library: the shared one on Google Drive, a friend\'s, or your own personal library. Your items are pushed into it by default (except personal ones), and you pick what to pull back. Nothing downloads unless you tick it.</p><div class="row"><button class="pri" id="connB">Connect another library folder…</button>'+others.map((o,i)=>'<button data-o="'+i+'">'+esc(o.name)+(o.L?'':' (reconnect)')+'</button>').join('')+'</div><p class="note">This library: <b>'+esc(lib.meta.name)+'</b> ('+esc(lib.meta.kind)+'). Every merge is written to the change log of both libraries.</p></div>';
+ if(!MG){box.innerHTML=conn;bindMerge();return}
+ const B=MG.o.L;const row=(it,extra)=>'<td>'+esc(it.song||baseOf(it.path))+'<div class="mute small">'+esc(it.work||'')+' · '+esc(fileLabel(it).t)+' · '+esc(it.version||'')+'</div></td><td class="small">'+esc((it.updated||'').slice(0,10))+(it.updatedBy?' by '+esc(it.updatedBy):'')+'</td>'+(extra||'');
+ const pq=fold(MG.pq);const pullShown=MG.pull.filter(x=>!pq||view2(x.b).includes(pq));
+ const pushList=MG.push.concat(MG.showPers?MG.personal:[]);
+ box.innerHTML=conn+'<div class="card"><h2>'+esc(lib.meta.name)+' ⇄ '+esc(B.meta.name)+'</h2><p class="note">'+MG.same+' items are already the same in both.</p>'+
+ '<h3>Push to '+esc(B.meta.name)+' ('+pushList.filter(x=>x.sel).length+' of '+pushList.length+' ticked)</h3>'+(pushList.length?'<div class="row small"><button class="small" data-all="push1">Tick all</button><button class="small" data-all="push0">Untick all</button><label class="row"><input type="checkbox" id="showPers" '+(MG.showPers?'checked':'')+'> Show my personal items too ('+MG.personal.length+')</label></div><table class="t"><tr><th></th><th>Item</th><th>Last change</th></tr>'+pushList.map((x,i)=>'<tr><td><input type="checkbox" data-push="'+i+'" '+(x.sel?'checked':'')+'></td>'+row(x.a,x.a.personal?'<td><span class="pers">personal</span></td>':'')+'</tr>').join('')+'</table>':'<p class="mute">Nothing new to push.</p>')+
+ '<h3>Changed in both ('+MG.conf.length+')</h3>'+(MG.conf.length?'<p class="note">The most recent edit is chosen for you. If the files themselves differ you can keep both.</p><table class="t"><tr><th>Item</th><th>Mine</th><th>Theirs</th><th>Do</th></tr>'+MG.conf.map((x,i)=>'<tr><td>'+esc(x.a.song||baseOf(x.a.path))+'<div class="mute small">'+esc(x.a.path)+(x.fileDiff?' · <b>files differ</b>':' · details differ')+'</div></td><td class="small">'+esc((x.a.updated||'').slice(0,16))+(x.newer==='mine'?' <b>newer</b>':'')+'</td><td class="small">'+esc((x.b.updated||'').slice(0,16))+(x.newer==='theirs'?' <b>newer</b>':'')+'</td><td><select data-conf="'+i+'"><option value="push"'+(x.choice==='push'?' selected':'')+'>Use mine</option><option value="pull"'+(x.choice==='pull'?' selected':'')+'>Use theirs</option>'+(x.fileDiff?'<option value="both"'+(x.choice==='both'?' selected':'')+'>Keep both</option>':'')+'<option value="skip"'+(x.choice==='skip'?' selected':'')+'>Leave for now</option></select></td></tr>').join('')+'</table>':'<p class="mute">None.</p>')+
+ '<h3>Pull from '+esc(B.meta.name)+' ('+MG.pull.filter(x=>x.sel).length+' ticked of '+MG.pull.length+' you don\'t have)</h3>'+(MG.pull.length?'<div class="row small"><input id="pullq" type="search" placeholder="Search their items" value="'+esc(MG.pq)+'"><button class="small" data-all="pull1">Tick shown</button><button class="small" data-all="pull0">Untick all</button></div><table class="t"><tr><th></th><th>Item</th><th>Last change</th></tr>'+pullShown.slice(0,300).map(x=>'<tr><td><input type="checkbox" data-pull="'+MG.pull.indexOf(x)+'" '+(x.sel?'checked':'')+'></td>'+row(x.b)+'</tr>').join('')+'</table>'+(pullShown.length>300?'<p class="note">Showing 300; search to narrow.</p>':''):'<p class="mute">Nothing to pull.</p>')+
+ '<div class="row" style="margin-top:14px;justify-content:flex-end"><button id="mgCancel">Close</button><button class="pri" id="mgGo">Merge now</button></div></div>'+
+ '<div class="card"><h2>Catalogues</h2><p>Compare what each library <i>knows</i> (shows, songs, characters, writers), files or not. Only adds: anything new is added, and where the two disagree you decide.</p><div class="row"><button id="mgCatIn">Review what '+esc(B.meta.name)+' knows that this library doesn\'t</button><button id="mgCatOut">Send this library\'s catalogue to '+esc(B.meta.name)+'</button></div></div>';
+ bindMerge();const bx=box;
+ bx.querySelectorAll('[data-push]').forEach(c=>c.onchange=()=>{pushList[+c.dataset.push].sel=c.checked});
+ bx.querySelectorAll('[data-pull]').forEach(c=>c.onchange=()=>{MG.pull[+c.dataset.pull].sel=c.checked});
+ bx.querySelectorAll('[data-conf]').forEach(s=>s.onchange=()=>{MG.conf[+s.dataset.conf].choice=s.value});
+ bx.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const k=b.dataset.all;if(k==='push1'||k==='push0')pushList.forEach(x=>x.sel=k==='push1');if(k==='pull1')pullShown.forEach(x=>x.sel=true);if(k==='pull0')MG.pull.forEach(x=>x.sel=false);renderMerge()});
+ const sp=$('#showPers');if(sp)sp.onchange=()=>{MG.showPers=sp.checked;renderMerge()};
+ const q=$('#pullq');if(q)q.oninput=()=>{MG.pq=q.value;clearTimeout(q.t);q.t=setTimeout(()=>{renderMerge();const n=$('#pullq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
+ $('#mgCancel').onclick=()=>{MG=null;renderMerge()};$('#mgCatIn').onclick=()=>openReview(packFrom(B,{kind:'all'},B.meta.name),lib,'From '+B.meta.name);$('#mgCatOut').onclick=()=>openReview(packFrom(lib,{kind:'all'},lib.meta.name),B,'Into '+B.meta.name);$('#mgGo').onclick=runMerge}
+function view2(it){return fold([it.work,it.song,it.version,it.type,it.path,list(it.tags).join(' ')].join(' '))}
+function bindMerge(){$('#connB').onclick=()=>connectOther();$$('#mergebox [data-o]').forEach(b=>b.onclick=async()=>{const o=others[+b.dataset.o];if(o.L)return compare(o);await connectOther(o.handle)})}
+async function transfer(S,D,it,asNew){const rec=clone(it);
+ if(asNew){rec.id='f-'+rand(12);rec.path=await uniquePath(D.root,rec.path)}
+ const old=D.items.get(rec.id);
+ if(!asNew){const clash=[...D.items.values()].find(x=>x.path===rec.path&&x.id!==rec.id);if(clash||(!old&&await exists(D.root,rec.path)&&!(await sameFileAt(D,rec))))rec.path=await uniquePath(D.root,rec.path)}
+ if(!(old&&old.fileHash===rec.fileHash&&old.path===rec.path&&await exists(D.root,rec.path))){
+  if(old&&old.path!==rec.path&&await exists(D.root,old.path))await moveFile(D.root,old.path,await uniquePath(D.root,'_Removed/'+old.path));
+  if(!(await sameFileAt(D,rec)))await copyFile(S.root,it.path,D.root,rec.path)}
+ await D.saveItem(rec);
+ const s=S.song(it);if(s&&!D.songs.has(s.id))await D.saveSong(clone(s));
+ const w=S.works.get(workId(it.work));if(w&&!D.works.has(w.id))await D.saveWork(clone(w));
+ for(const c of S.characters.values())if(c.work===it.work&&!D.characters.has(c.id))await D.saveRec('character',clone(c))
+ return rec}
+async function sameFileAt(D,rec){try{if(!await exists(D.root,rec.path))return false;const f=await (await getFileH(D.root,rec.path)).getFile();return (await sha256(f))===rec.fileHash}catch(e){return false}}
+async function runMerge(){const A=lib,B=MG.o.L;const pushList=MG.push.concat(MG.showPers?MG.personal:[]);
+ const jobs=[];pushList.filter(x=>x.sel).forEach(x=>jobs.push(['push',x.a]));MG.pull.filter(x=>x.sel).forEach(x=>jobs.push(['pull',x.b]));
+ MG.conf.forEach(x=>{if(x.choice==='push')jobs.push(['push',x.a]);else if(x.choice==='pull')jobs.push(['pull',x.b]);else if(x.choice==='both'){jobs.push(['pullnew',x.b]);jobs.push(['pushnew',x.a])}});
+ if(!jobs.length){toast('Nothing ticked.');return}
+ const pushed=[],pulled=[];let fails=[];
+ for(const [i,[k,it]] of jobs.entries()){busy('Merging…',i,jobs.length,baseOf(it.path));try{if(k==='push'||k==='pushnew')pushed.push((await transfer(A,B,it,k==='pushnew')).path);else pulled.push((await transfer(B,A,it,k==='pullnew')).path)}catch(e){fails.push(it.path+': '+e.message)}}
+ const sum=(pushed.length?pushed.length+' pushed to '+B.meta.name:'')+(pushed.length&&pulled.length?', ':'')+(pulled.length?pulled.length+' pulled from '+B.meta.name:'');
+ await A.log({action:'merge',with:B.meta.name,pushed,pulled,failed:fails,summary:'Merge: '+sum});await B.log({action:'merge',with:A.meta.name,pushed:pulled,pulled:pushed,failed:fails,summary:'Merge from '+A.meta.name+': '+(pushed.length?pushed.length+' added or updated here':'')+(pulled.length?(pushed.length?', ':'')+pulled.length+' taken by '+A.meta.name:'')});
+ busy(false);VC.clear();renderFacets();renderResults();toast('Merge done: '+sum+(fails.length?'. '+fails.length+' failed (see the change log)':''),6000);await compare(MG.o)}
+
+/* =========================================================================
+   CHANGE LOG and SETTINGS
+   ========================================================================= */
+let LOG=null;
+async function renderLog(){const b=$('#logbox');if(!LOG){b.innerHTML='<p class="mute">Reading the log…</p>';LOG=await lib.readLog()}const q=fold($('#logq').value);const L=LOG.filter(e=>!q||fold(stable(e)).includes(q));
+ b.innerHTML=L.length?'<table class="t"><tr><th>When</th><th>Who</th><th>What</th></tr>'+L.slice(0,400).map(e=>'<tr><td class="small" style="white-space:nowrap">'+esc((e.when||'').replace('T',' ').slice(0,16))+'</td><td class="small">'+esc(e.who||'')+'</td><td><b>'+esc(e.action||'')+'</b> '+esc(e.summary||'')+(e.changes&&Object.keys(e.changes).length?'<div class="small mute">'+Object.entries(e.changes).map(([k,[a,c]])=>esc(k)+': '+esc(short(a))+' → '+esc(short(c))).join('<br>')+'</div>':'')+(e.failed&&e.failed.length?'<div class="small bad">'+e.failed.map(esc).join('<br>')+'</div>':'')+'</td></tr>').join('')+'</table>':'<p class="mute">No entries.</p>'}
+const short=v=>{const s=typeof v==='string'?v:JSON.stringify(v);return s==null?'':s.length>80?s.slice(0,80)+'…':s};
+function renderSettings(){const m=lib.meta;const b=$('#setbox');
+ b.innerHTML='<div class="card"><h2>You</h2><label class="f" style="max-width:340px">Your name (shown in the change log)<input id="setUser" value="'+esc(userName())+'"></label></div>'+
+ '<div class="card"><h2>This library</h2><div class="grid2"><label class="f">Name<input id="setName" value="'+esc(m.name)+'"></label><label class="f">Kind<select id="setKind"><option value="shared"'+(m.kind==='shared'?' selected':'')+'>Shared library</option><option value="personal"'+(m.kind==='personal'?' selected':'')+'>Personal library</option></select></label></div><p class="note">'+lib.items.size+' files, '+lib.songs.size+' songs and '+lib.works.size+' shows in the catalogue.</p><button class="pri" id="setSave">Save</button></div>'+
+ '<div class="card"><h2>Your own fields</h2>'+(m.customFields.length?'<table class="t">'+m.customFields.map((f,i)=>'<tr><td>'+esc(f.name)+'</td><td class="small mute">'+esc((f.values||[]).join(', '))+'</td><td style="text-align:right"><button class="small" data-cfdel="'+i+'">Stop offering</button></td></tr>').join('')+'</table>':'<p class="mute">None yet. Add one at the bottom of the Add or edit form.</p>')+'</div>'+
+ backupCard()+'<div class="card"><h2>Export</h2><p>Download the whole catalogue as a spreadsheet file (CSV) to open in Excel or Google Sheets.</p><button id="csvB">Download catalogue (CSV)</button></div>';
+ $('#setUser').onchange=e=>{setUserName(e.target.value.trim());renderWho()};
+ $('#setSave').onclick=async()=>{const before=clone(m);m.name=$('#setName').value.trim()||m.name;m.kind=$('#setKind').value;await lib.saveMeta();await lib.log({action:'settings',changes:diff({name:before.name,kind:before.kind},{name:m.name,kind:m.kind}),summary:'Changed library settings'});renderHead();toast('Saved.')};
+ b.querySelectorAll('[data-cfdel]').forEach(x=>x.onclick=async()=>{m.customFields.splice(+x.dataset.cfdel,1);await lib.saveMeta();renderSettings()});
+ $('#csvB').onclick=exportCSV;wireBackupCard()}
+/* =========================================================================
+   BACK UP and RESTORE
+   A backup is a dated folder holding a copy of _library (every record, the change log and the settings) and,
+   unless "catalogue only" is chosen, every file at the same path. A backup is itself a library, so it can also be
+   opened directly or compared in Merge and share. Restore reconnects a backup to this library: anything missing
+   here (catalogue entries, file records, or the files themselves) is put back; nothing already here is changed.
+   ========================================================================= */
+const BACKUP_DAYS_DEFAULT=14;
+function backupInfo(){const b=lib.meta.backup||{};const days=b.last?Math.floor((Date.now()-new Date(b.last))/864e5):null;return {last:b.last||'',days,every:b.everyDays||BACKUP_DAYS_DEFAULT,folder:b.folder||'',withFiles:b.withFiles!==false}}
+function backupDue(){if(lib.root.isServer)return false;const b=backupInfo();return b.days===null||b.days>=b.every}
+async function pickBackupDest(){let h=null;try{h=await idb.get('backupDest')}catch(e){}
+ if(h){try{const ok=(await h.queryPermission({mode:'readwrite'}))==='granted'||(await h.requestPermission({mode:'readwrite'}))==='granted';if(ok&&confirm('Back up into "'+h.name+'" again?\n\nPress Cancel to choose a different folder.'))return h}catch(e){}}
+ h=await window.showDirectoryPicker({id:'libbackup',mode:'readwrite'});try{await idb.set('backupDest',h)}catch(e){}return h}
+async function runBackup(withFiles){let dest;try{dest=await pickBackupDest()}catch(e){return}
+ if(await sameEntry(dest,lib.root)){toast('Choose a folder outside the library for backups.',5000);return}
+ const stamp=nowISO().slice(0,16).replace('T',' ').replace(':','-');const name=sanitize(lib.meta.name+' backup '+stamp);
+ const out=await getDir(dest,name,true);const jobs=[];
+ for await(const [p,h] of walk(await getDir(lib.root,'_library')))jobs.push(['_library/'+p,h]);
+ if(withFiles)for await(const [p,h] of walk(lib.root))jobs.push([p,h]);
+ let fail=[];busy('Backing up…',0,jobs.length);
+ await pool(jobs,4,async([p,h])=>{try{await writeFile(out,p,await h.getFile())}catch(e){fail.push(p)}},(d,t)=>busy('Backing up…',d,t,(withFiles?'Copying the catalogue and the files: ':'Copying the catalogue: ')+d+' of '+t));
+ await writeJSON(out,'backup-info.json',{schema:1,kind:'library-backup',library:lib.meta.name,libraryKind:lib.meta.kind,made:nowISO(),by:userName(),withFiles,files:jobs.length,failed:fail});
+ busy(false);lib.meta.backup=Object.assign(lib.meta.backup||{},{last:nowISO(),folder:dest.name+'/'+name,withFiles});await lib.saveMeta();
+ await lib.log({action:'backup',summary:'Backed up '+(withFiles?'the catalogue and files':'the catalogue only')+' to '+dest.name+'/'+name+' ('+jobs.length+' files copied'+(fail.length?', '+fail.length+' failed: '+fail.slice(0,20).join(', '):'')+')'});
+ renderSettings();toast('Backup made: '+dest.name+'/'+name+(fail.length?' ('+fail.length+' files could not be copied; see the change log)':''),7000)}
+async function sameEntry(a,b){try{return a.isSameEntry?await a.isSameEntry(b):false}catch(e){return false}}
+async function runRestore(){let h;try{h=await window.showDirectoryPicker({id:'librestore',mode:'read'})}catch(e){return}
+ if(!await Library.isLibrary(h)){toast('That folder is not a library backup (it has no _library folder inside). Choose the dated backup folder itself.',7000);return}
+ busy('Reading the backup…');const B=new Library(h);try{await B.load((d,t)=>busy('Reading the backup…',d,t))}catch(e){busy(false);toast('Could not read the backup: '+e.message,6000);return}
+ const missingRec={work:[],song:[],character:[],creator:[]};for(const k of Object.keys(missingRec))for(const r of B.map(k).values())if(!lib.map(k).has(r.id))missingRec[k].push(r);
+ const newItems=[...B.items.values()].filter(it=>!lib.items.has(it.id));
+ busy('Checking which files are missing here…');const lost=[];const all=[...lib.items.values()];
+ await pool(all,8,async it=>{if(!await exists(lib.root,it.path))lost.push(it)},(d,t)=>busy('Checking which files are missing here…',d,t));
+ busy(false);const byHash=new Map([...B.items.values()].filter(x=>x.fileHash).map(x=>[x.fileHash,x]));
+ const nRec=Object.values(missingRec).reduce((a,x)=>a+x.length,0);
+ const m=modal('<h2>Restore from "'+esc(h.name)+'"</h2><p>Only things missing from this library are put back. Nothing already here is changed or removed.</p><ul>'+
+  '<li><b>'+nRec+'</b> catalogue entries missing here ('+missingRec.work.length+' works, '+missingRec.song.length+' songs, '+missingRec.character.length+' characters, '+missingRec.creator.length+' writers)</li>'+
+  '<li><b>'+newItems.length+'</b> files the backup has that this library doesn\'t list</li>'+
+  '<li><b>'+lost.length+'</b> files this library lists but can\'t find in its folders</li></ul>'+
+  (nRec+newItems.length+lost.length?'<div class="row"><button class="pri" id="rsGo">Restore</button><button id="rsNo">Cancel</button></div>':'<p>Nothing is missing. <button id="rsNo">Close</button></p>'));
+ $('#rsNo').onclick=closeModal;const go=$('#rsGo');if(!go)return;
+ go.onclick=async()=>{closeModal();const done={rec:0,items:0,files:0},fail=[];const total=nRec+newItems.length+lost.length;let n=0;const tick=()=>busy('Restoring…',++n,total);
+  for(const k of Object.keys(missingRec))for(const r of missingRec[k]){await lib.saveRec(k,clone(r));done.rec++;tick()}
+  const copy=async(src,dstPath)=>{const f=await B.fileOf(src);await writeFile(lib.root,dstPath,f)};
+  for(const it of newItems){try{if(!await exists(lib.root,it.path))await copy(it,it.path);await lib.saveItem(clone(it));done.items++}catch(e){fail.push(it.path)}tick()}
+  for(const it of lost){const src=B.items.get(it.id)&&await exists(h,B.items.get(it.id).path)?B.items.get(it.id):(it.fileHash&&byHash.get(it.fileHash))||null;
+   try{if(!src||!await exists(h,src.path))throw 0;await copy(src,it.path);done.files++}catch(e){fail.push(it.path)}tick()}
+  busy(false);CI=null;VC.clear();
+  await lib.log({action:'restore',summary:'Restored from backup '+h.name+': '+done.rec+' catalogue entries, '+done.items+' file records with their files, '+done.files+' missing files put back'+(fail.length?'; could not restore '+fail.length+': '+fail.slice(0,30).join(', '):'')});
+  renderFacets();renderResults();renderSettings();toast('Restored '+(done.rec+done.items+done.files)+' things'+(fail.length?'; '+fail.length+' could not be restored (see the change log)':'')+'.',7000)}}
+function backupCard(){const b=backupInfo();if(lib.root.isServer)return '<div class="card"><h2>Back up and restore</h2><p>This library is kept on a Library Server, so it is backed up on the server (see the server guide). You can still download the catalogue from Catalogue → Import and export.</p></div>';
+ return '<div class="card"><h2>Back up and restore</h2><p>'+(b.last?'Last backup: <b>'+esc(b.last.slice(0,16).replace('T',' '))+'</b> ('+(b.days===0?'today':b.days+' day'+(b.days===1?'':'s')+' ago')+')'+(b.folder?' in '+esc(b.folder):'')+'.':'<b>No backup yet.</b>')+(backupDue()?' <span class="badge acc">Due</span>':'')+'</p>'+
+ '<p class="note">A backup is a dated folder with a copy of the catalogue (every entry, the change log and the settings) and, unless you choose catalogue only, every file. Keep it outside the library, ideally somewhere else entirely (another Drive account or a USB stick). If this library is ever broken, <b>Restore</b> puts back anything missing from a backup; nothing already here is changed. A backup is also a library in its own right, so it can be opened or compared in Merge and share.</p>'+
+ '<div class="row"><button class="pri" id="bkAll">Back up catalogue and files…</button><button id="bkCat">Back up catalogue only…</button><button id="bkRes">Restore from a backup…</button></div>'+
+ '<label class="f" style="max-width:340px;margin-top:10px">Remind me to back up every (days)<input id="bkEvery" type="number" min="1" value="'+b.every+'"></label></div>'}
+function wireBackupCard(){if(!$('#bkAll'))return;$('#bkAll').onclick=()=>runBackup(true);$('#bkCat').onclick=()=>runBackup(false);$('#bkRes').onclick=runRestore;
+ $('#bkEvery').onchange=async e=>{const v=Math.max(1,+e.target.value||BACKUP_DAYS_DEFAULT);lib.meta.backup=Object.assign(lib.meta.backup||{},{everyDays:v});await lib.saveMeta();renderSettings()}}
+function exportCSV(){const cols=['Show','Song','Type','Version','Format','Composers','Lyricists','Arrangers','Who can sing it','Rep categories','Genre','Solo/duet/group','Year','Key','Range','Cut','Length (sec)','Personal','Tags','Notes','File'];
+ const rows=[...lib.items.values()].map(it=>{const v=view(it),s=v.s;return [it.work,it.song,fileLabel(it).t,it.version,it.format,sComp(s,v.w).join('; '),sLyr(s,v.w).join('; '),uniq([...list(s.arrangers),...list(it.arrangers)]).join('; '),v.voices.join('; '),v.reps.join('; '),v.genres.join('; '),v.stype,yearsTxt(s,v.w),it.key,it.range,it.cut&&it.cut.isCut?(it.cut.label||'')+(it.cut.length?' '+it.cut.length+' '+it.cut.unit:''):'',it.lengthSec,it.personal?'yes':'',list(it.tags).join(', '),it.notes,it.path]});
+ const csv=[cols,...rows].map(r=>r.map(x=>{const s=x==null?'':String(x);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download=slug(lib.meta.name)+'-catalogue.csv';a.click()}
+
+/* =========================================================================
+   STORAGE: where a library lives
+   Everything in the app reads and writes a library through a "root" that behaves like a browser folder handle
+   (getDirectoryHandle, getFileHandle, entries, removeEntry; files have getFile and createWritable).
+   - A folder on this computer (Chrome/Edge on a laptop or desktop): the browser's own folder handle.
+   - A library on a Library Server (any device, phones included): ServerDir below, which speaks the Library
+     Server API (docs/SERVER-API.md) over HTTPS.
+   Supporting another place later (cloud storage, a database) only means writing another root like ServerDir;
+   nothing else in the app changes.
+   ========================================================================= */
+class ServerConn{constructor(url,key){this.url=String(url).trim().replace(/\/+$/,'');this.key=key||''}
+ async req(method,ep,params,body){const u=this.url+'/api/v1/'+ep+(params?'?'+new URLSearchParams(params):'');let r;
+  try{r=await fetch(u,{method,headers:this.key?{Authorization:'Bearer '+this.key}:{},body,cache:'no-store'})}catch(e){const x=new Error('Could not reach the library server at '+this.url+'.');x.name='NetworkError';throw x}
+  if(r.status===404){const e=new Error('Not found: '+((params&&params.path)||ep));e.name='NotFoundError';throw e}
+  if(r.status===401||r.status===403){const e=new Error('The server refused this ('+(r.status===401?'access key needed or wrong':'this key can only view, not change')+').');e.name='NotAllowedError';throw e}
+  if(!r.ok)throw new Error('Server error '+r.status+': '+(await r.text()).slice(0,200));return r}
+ async json(ep,params){return (await this.req('GET',ep,params)).json()}}
+const notFound=p=>{const e=new Error('Not found: '+p);e.name='NotFoundError';return e};
+class ServerDir{
+ constructor(c,path,name,info){this.c=c;this.path=path||'';this.name=name;this.kind='directory';this.isServer=true;this.info=info||null}
+ _p(n){return this.path?this.path+'/'+n:n}
+ async getDirectoryHandle(n,o={}){const p=this._p(n);if(!o.create){const s=await this.c.json('stat',{path:p});if(s.kind!=='directory')throw notFound(p)}return new ServerDir(this.c,p,n)}
+ async getFileHandle(n,o={}){const p=this._p(n);if(!o.create){const s=await this.c.json('stat',{path:p});if(s.kind!=='file')throw notFound(p)}return new ServerFile(this.c,p,n)}
+ async *entries(){let r;try{r=await this.c.json('list',{path:this.path})}catch(e){if(e.name==='NotFoundError')return;throw e}
+  for(const e of r.entries)yield [e.name,e.kind==='directory'?new ServerDir(this.c,this._p(e.name),e.name):new ServerFile(this.c,this._p(e.name),e.name,e)]}
+ async *keys(){for await(const [n] of this.entries())yield n}
+ async *values(){for await(const [,h] of this.entries())yield h}
+ async removeEntry(n){await this.c.req('DELETE','file',{path:this._p(n)})}
+ async queryPermission(){return 'granted'}async requestPermission(){return 'granted'}
+ async isSameEntry(o){return !!(o&&o.isServer&&o.c&&o.c.url===this.c.url&&o.path===this.path)}
+ /* fast path: every JSON record in a folder in one request (used when opening a library) */
+ async readAllJSON(dir){try{return (await this.c.json('json-dir',{path:this._p(dir)})).files||[]}catch(e){if(e.name==='NotFoundError')return [];throw e}}}
+class ServerFile{
+ constructor(c,path,name,meta){this.c=c;this.path=path;this.name=name;this.kind='file';this.isServer=true;this.meta=meta||null}
+ async getFile(){const r=await this.c.req('GET','file',{path:this.path});const b=await r.blob();const lm=+r.headers.get('X-Modified')||Date.now();return new File([b],this.name,{type:(b.type&&b.type!=='application/octet-stream')?b.type:mimeOf(this.name),lastModified:lm})}
+ async createWritable(){const parts=[];const self=this;return {write:async d=>{parts.push(d)},close:async()=>{await self.c.req('PUT','file',{path:self.path},new Blob(parts))}}}
+ async isSameEntry(o){return !!(o&&o.isServer&&o.c&&o.c.url===this.c.url&&o.path===this.path)}}
+async function connectServer(url,key,remember=true){const c=new ServerConn(url,key);let info;try{info=await c.json('info')}catch(e){toast(e.message,7000);return}
+ const root=new ServerDir(c,'',info.name||'Library server',info);if(remember)try{localStorage.setItem('libapp.server',JSON.stringify({url:c.url,key:c.key,name:root.name}))}catch(e){}
+ await openRoot(root)}
+/* ---------- installable app (when served from a web address) ---------- */
+let INSTALL=null;
+if(/^https?:$/.test(location.protocol)&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;const b=$('#installBtn');if(b)b.classList.remove('hide')});
+/* =========================================================================
+   START-UP and navigation
+   ========================================================================= */
+function go(v){$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ if(v==='catalogue')renderCatalogue();if(v==='check')renderCheck();if(v==='merge')renderMerge();if(v==='log'){LOG=null;renderLog()}if(v==='settings')renderSettings();if(v==='add'&&!FS)renderForm();window.scrollTo(0,0)}
+function renderWho(){$('#who').innerHTML=userName()?'Signed in as <b>'+esc(userName())+'</b>':'<button class="link" id="setme">Tell us your name</button>';const s=$('#setme');if(s)s.onclick=()=>{const n=prompt('Your name, for the change log:');if(n){setUserName(n.trim());renderWho()}}}
+function renderHead(){$('#libname').textContent=lib.meta.name;const k=$('#libkind');k.textContent=lib.meta.kind==='personal'?'Personal library':'Shared library';k.className='badge '+(lib.meta.kind==='personal'?'':'acc');document.title=lib.meta.name+' · Library App'}
+async function openRoot(handle){
+ if(handle.queryPermission&&await handle.queryPermission({mode:'readwrite'})!=='granted'){if(await handle.requestPermission({mode:'readwrite'})!=='granted'){toast('The browser needs permission to use the folder.');return}}
+ if(!await Library.isLibrary(handle)&&await Library.hasBundle(handle)){busy('Setting up the catalogue for the first time…');try{await Library.unpack(handle,(d,t)=>busy('Setting up the catalogue for the first time…',d,t,'Writing '+d+' of '+t+' records. This happens once.'))}catch(e){busy(false);toast('Setup failed: '+e.message,8000);return}busy(false)}
+ if(!await Library.isLibrary(handle)){const r=await ask('Set up a new library here?','<p>The folder <b>'+esc(handle.name)+'</b> isn\'t a library yet. Set it up as a new one? Nothing in it is changed; a <i>_library</i> folder is added for the catalogue.</p><label class="f">Name<input name="name" value="'+esc(handle.name)+'"></label><label class="f" style="margin-top:8px">Kind<select name="kind"><option value="personal">Personal library (just me)</option><option value="shared">Shared library (for a group)</option></select></label>',[{label:'Cancel',value:false},{label:'Set it up',value:true,pri:1}]);
+  if(!r.value)return;busy('Setting up…');await Library.create(handle,{name:r.form.name,kind:r.form.kind});busy(false)}
+ lib=new Library(handle);busy('Opening the library…');try{await lib.load((d,t)=>busy('Opening the library…',d,t))}catch(e){busy(false);toast('Could not open the library: '+e.message,6000);return}busy(false);try{await tidyEras(lib)}catch(e){console.warn(e)}
+ setTimeout(()=>{try{if(backupDue()&&lib.items.size){const b=backupInfo();toast((b.last?'Last backup was '+b.days+' days ago.':'This library has never been backed up.')+' Settings → Back up and restore.',8000)}}catch(e){}},1500);
+ if(lib.meta.kind==='personal'){if(lib.meta.owner){try{localStorage.setItem('libapp.user',lib.meta.owner)}catch(e){}}else if(userName()){lib.meta.owner=userName();await lib.saveMeta()}}
+ if(!handle.isServer)await idb.set('main',handle);{const vo=!!(handle.info&&handle.info.role==='viewer');document.body.classList.toggle('viewonly',vo);if(vo)setTimeout(()=>toast('You have view-only access to this library.',5000),300)}$('#start').classList.add('hide');$('#nav').classList.remove('hide');$('#libkind').classList.remove('hide');renderHead();renderWho();VC.clear();renderFacets();renderResults();go('browse');
+ const saved=await idb.get('others');if(saved&&saved.length){others.length=0;saved.forEach(x=>others.push({name:x.name,handle:x.handle,L:null}))}}
+$$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+$('#q').oninput=e=>{F.q=e.target.value;clearTimeout(window._qt);window._qt=setTimeout(()=>{renderQueryNote();renderResults()},120)};
+$('#sort').onchange=renderResults;
+ {const sm=matchMedia('(max-width:860px)').matches;if(sm){$('#facets').classList.add('shut');$('#clearF').classList.add('shut')}$('#ftoggle').onclick=()=>{const s=$('#facets').classList.toggle('shut');$('#clearF').classList.toggle('shut',s);$('#ftoggle').textContent=s?'Show filters':'Hide filters'}}$('#logq').oninput=()=>renderLog();
+$('#clearF').onclick=()=>{Object.assign(F,{q:'',work:'',writer:'',cut:'',y1:'',y2:'',l1:'',l2:'',share:''});['types','voices','reps','decades','genres','stypes'].forEach(k=>F[k].clear());$('#q').value='';renderFacets();renderResults()};
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#drawer').classList.remove('on');closeModal()}});
+(async()=>{
+ if(location.hash==='#test'){window.__app={connectServer,openRoot,connectOther,get lib(){return lib},get MG(){return MG},startEdit,startUnlisted,startAdd,scan,hashAll,runMerge,renderMerge,go,F,renderResults,saveForm,readForm,get FS(){return FS},setUserName};return}
+ $('#srvBtn').onclick=()=>connectServer($('#srvUrl').value,$('#srvKey').value);
+ {let s=null;try{s=JSON.parse(localStorage.getItem('libapp.server')||'null')}catch(e){}if(s&&s.url){$('#srvUrl').value=s.url;const b=$('#srvRe');b.textContent='Reconnect to '+(s.name||s.url);b.classList.remove('hide');b.onclick=()=>connectServer(s.url,s.key)}}
+ $('#installBtn').onclick=async()=>{if(!INSTALL)return;INSTALL.prompt();await INSTALL.userChoice;INSTALL=null;$('#installBtn').classList.add('hide')};
+ if(!window.showDirectoryPicker){$('#nosupport').style.display='block';$('#openBtn').disabled=true;return}
+ $('#openBtn').onclick=async()=>{try{const h=await window.showDirectoryPicker({id:'library',mode:'readwrite'});await openRoot(h)}catch(e){if(e.name!=='AbortError')toast(e.message)}};
+ const h=await idb.get('main');if(h){const b=$('#reopenBtn');b.textContent='Reopen '+h.name;b.classList.remove('hide');b.onclick=()=>openRoot(h)}
+})();
+</script>
+<script>
+'use strict';
+/* =========================================================================
+   CATALOGUE - what the library knows, whether or not it holds files.
+   Writers -> works (musicals, plays, albums...) -> songs and characters.
+   Songs list the characters who sing them, with the range each sings there.
+   Stored in _library/works, songs, characters, creators (one file each).
+   ========================================================================= */
+const charId=(w,n)=>'c-'+slug(w)+'--'+slug(n),creatorId=n=>'p-'+slug(n);
+const WORK_KINDS=['Musical','Concert','Play','Album','Film','TV','Song cycle','Revue','Other'];
+const ROLES=['Composer','Lyricist','Book writer','Playwright','Original source author','Artist','Arranger'];
+const SONG_TYPES=['Solo','Duet','Trio','Quartet','Ensemble','Group','Dance/instrumental'];
+const WORK_PEOPLE=[['composers','Composer'],['lyricists','Lyricist'],['bookWriters','Book writer'],['playwrights','Playwright'],['sourceAuthors','Original source author'],['artists','Artist']];
+const SONG_PEOPLE=[['composers','Composer'],['lyricists','Lyricist'],['arrangers','Arranger']];
+const KINDS={work:'Works',song:'Songs',character:'Characters',creator:'Writers and creatives'};
+const CAT={tab:'work',q:'',filter:'all',sel:null,draft:null,draftOrig:null,sub:'list'}; // sub: list | check | io | review
+let REV=null; // import review state
+const isEmpty=v=>v==null||v===''||(Array.isArray(v)&&!v.length)||(typeof v==='object'&&!Array.isArray(v)&&!Object.keys(v).length);
+const recName=(k,r)=>k==='song'?r.title:r.name;
+function normWork(w){if(w&&w.book&&!w.bookWriters){w.bookWriters=list(w.book)}return w}
+function idFor(k,r){return k==='work'?workId(r.name):k==='song'?songId(r.work,r.title):k==='character'?charId(r.work,r.name):creatorId(r.name)}
+function blank(k){const base={schema:1,id:'',sourceTags:[],links:[],notes:'',updated:'',updatedBy:''};
+ if(k==='work')return Object.assign(base,{name:'',kind:'Musical',years:[],composers:[],lyricists:[],bookWriters:[],playwrights:[],artists:[],sourceAuthors:[],sourceMaterial:'',director:'',choreographer:'',castSize:''});
+ if(k==='song')return Object.assign(base,{work:'',title:'',songType:'',composers:[],lyricists:[],arrangers:[],singers:[],characters:'',voiceParts:[],repCategories:[],genres:[],years:[],rangeByPart:'',tags:[]});
+ if(k==='character')return Object.assign(base,{work:'',name:'',gender:'',voicePart:'',vocalRange:'',playingAge:'',description:''});
+ return Object.assign(base,{name:'',roles:[]})}
+/* ---------- indexes worked out from the records ---------- */
+function catIndex(){const files=new Map,wfiles=new Map;for(const it of lib.items.values()){const k=songId(it.work,it.song);files.set(k,(files.get(k)||0)+1);const w=workId(it.work);wfiles.set(w,(wfiles.get(w)||0)+1)}
+ const songsOf=new Map,charsOf=new Map,sungBy=new Map;
+ for(const s of lib.songs.values()){const w=workId(s.work);if(!songsOf.has(w))songsOf.set(w,[]);songsOf.get(w).push(s);for(const x of s.singers||[]){const c=charId(s.work,x.character);if(!sungBy.has(c))sungBy.set(c,[]);sungBy.get(c).push([s,x])}}
+ for(const c of lib.characters.values()){const w=workId(c.work);if(!charsOf.has(w))charsOf.set(w,[]);charsOf.get(w).push(c)}
+ // writers and creatives: anyone named in a work or song, plus creative records
+ const people=new Map;const P=n=>{if(!people.has(n))people.set(n,{name:n,id:creatorId(n),roles:new Set,works:new Set,songs:new Set,files:0});return people.get(n)};
+ for(const w of lib.works.values()){normWork(w);for(const [f,role] of WORK_PEOPLE)list(w[f]).forEach(n=>{const p=P(n);p.roles.add(role);p.works.add(w.name)})}
+ for(const s of lib.songs.values())for(const [f,role] of SONG_PEOPLE)list(s[f]).forEach(n=>{const p=P(n);p.roles.add(role);p.songs.add(s.id);if(s.work)p.works.add(s.work)});
+ for(const it of lib.items.values())list(it.arrangers).forEach(n=>{const p=P(n);p.roles.add('Arranger');p.files++});
+ for(const c of lib.creators.values()){const p=P(c.name);list(c.roles).forEach(r=>p.roles.add(r));p.rec=c}
+ return {files,wfiles,songsOf,charsOf,sungBy,people}}
+let CI=null;const ci=()=>CI||(CI=catIndex());const dirty=()=>{CI=null;VC.clear()};
+const sel=(id)=>{CAT.sel=id;CAT.draft=null;CAT.draftOrig=null};
+function catalogueOnlyMatches(q){CI=null;const w=fold(q).split(' ').filter(x=>x&&x!=='and');if(!w.length)return 0;const I=ci();let n=0;for(const s of lib.songs.values()){if(I.files.get(s.id))continue;const t=fold(stable(s));if(w.every(x=>t.includes(x)))n++}return n}
+/* ---------- the list on the left ---------- */
+function rows(){const I=ci();const k=CAT.tab;const q=fold(CAT.q).split(' ').filter(x=>x&&x!=='and');let R;
+ if(k==='work')R=[...lib.works.values()].map(w=>{const songs=I.songsOf.get(w.id)||[],chars=I.charsOf.get(w.id)||[],files=I.wfiles.get(w.id)||0;return {id:w.id,rec:w,t:w.name,sub:[w.kind,yearsTxt(null,w),songs.length+' songs',chars.length+' characters'].filter(Boolean).join(' · '),files,flag:!songs.length&&!chars.length?'No songs or characters yet':'',text:stable(w)}});
+ else if(k==='song')R=[...lib.songs.values()].map(s=>{const files=I.files.get(s.id)||0;return {id:s.id,rec:s,t:s.title,sub:[s.work,s.songType,(s.singers||[]).map(x=>x.character).join(', ')].filter(Boolean).join(' · '),files,flag:!lib.works.has(workId(s.work))?'Its work isn\'t in the catalogue':'',text:stable(s)}});
+ else if(k==='character')R=[...lib.characters.values()].map(c=>{const sung=I.sungBy.get(c.id)||[];const files=sung.reduce((n,[s])=>n+(I.files.get(s.id)||0),0);return {id:c.id,rec:c,t:c.name,sub:[c.work,c.voicePart,c.vocalRange,sung.length+' songs'].filter(Boolean).join(' · '),files,flag:sung.length?'':'Not in any song',text:stable(c)}});
+ else R=[...I.people.values()].map(p=>({id:p.id,rec:p.rec||null,t:p.name,sub:[[...p.roles].join(', '),p.works.size+' works'].filter(Boolean).join(' · '),files:[...p.works].reduce((n,w)=>n+(I.wfiles.get(workId(w))||0),0)+p.files,flag:p.rec&&!p.works.size&&!p.songs.size&&!p.files?'Not linked to any work':'',text:p.name+' '+[...p.roles].join(' ')+' '+(p.rec?stable(p.rec):'')}));
+ R=R.filter(r=>(!q.length||q.every(x=>fold(r.text).includes(x)))&&(CAT.filter==='all'||(CAT.filter==='files'&&r.files)||(CAT.filter==='nofiles'&&!r.files)||(CAT.filter==='flag'&&r.flag)));
+ R.sort((a,b)=>(a.t||'').localeCompare(b.t||'')||(a.sub||'').localeCompare(b.sub||''));return R}
+function renderCatalogue(){CI=null;const box=$('#catbox');const I=ci();
+ const tabs='<div class="row" style="margin-bottom:10px">'+Object.entries(KINDS).map(([k,l])=>'<button class="'+(CAT.sub==='list'&&CAT.tab===k?'pri':'')+'" data-ct="'+k+'">'+esc(l)+' <span class="small">'+(k==='creator'?I.people.size:lib.map(k).size)+'</span></button>').join('')+'<span style="flex:1"></span><button class="'+(CAT.sub==='check'?'pri':'')+'" data-cs="check">Check catalogue</button><button class="'+(CAT.sub==='io'||CAT.sub==='review'?'pri':'')+'" data-cs="io">Import and export</button></div>';
+ if(CAT.sub==='check'){box.innerHTML=tabs+renderCatCheck();bindCatTabs();bindCatCheck();return}
+ if(CAT.sub==='io'){box.innerHTML=tabs+renderIO();bindCatTabs();bindIO();return}
+ if(CAT.sub==='review'){box.innerHTML=tabs+renderReview();bindCatTabs();bindReview();return}
+ const R=rows();
+ box.innerHTML=tabs+'<div class="browse" style="grid-template-columns:360px 1fr"><aside><div class="row"><input id="catq" type="search" placeholder="Search '+esc(KINDS[CAT.tab].toLowerCase())+'" value="'+esc(CAT.q)+'" style="flex:1"><button class="pri" id="catnew">New</button></div>'+
+ '<select id="catf" style="width:100%;margin:8px 0"><option value="all">Everything</option><option value="files"'+(CAT.filter==='files'?' selected':'')+'>Only things the library has files for</option><option value="nofiles"'+(CAT.filter==='nofiles'?' selected':'')+'>Only things with no files yet</option><option value="flag"'+(CAT.filter==='flag'?' selected':'')+'>Only flagged (not connected to anything)</option></select>'+
+ '<div class="note">'+R.length+' shown</div><div id="catlist" style="max-height:72vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)">'+R.slice(0,600).map(r=>'<div class="file" data-cid="'+esc(r.id)+'" style="cursor:pointer;'+(CAT.sel===r.id?'background:var(--accbg)':'')+'"><span class="nm" style="white-space:normal"><b>'+esc(r.t)+'</b><br><span class="small mute">'+esc(r.sub)+'</span>'+(r.flag?'<br><span class="small warn">'+esc(r.flag)+'</span>':'')+'</span><span class="badge'+(r.files?' acc':'')+'">'+(r.files?r.files+' file'+(r.files>1?'s':''):'no files')+'</span></div>').join('')+(R.length>600?'<p class="note" style="padding:8px">Showing 600. Search to narrow.</p>':'')+'</div></aside><div id="catedit"></div></div>';
+ bindCatTabs();$('#catq').oninput=e=>{CAT.q=e.target.value;clearTimeout(window._cq);window._cq=setTimeout(()=>{renderCatalogue();const n=$('#catq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},200)};
+ $('#catf').onchange=e=>{CAT.filter=e.target.value;renderCatalogue()};$('#catnew').onclick=()=>{sel(null);CAT.draft=blank(CAT.tab);renderCatalogue()};
+ box.querySelectorAll('[data-cid]').forEach(el=>el.onclick=()=>{sel(el.dataset.cid);renderCatalogue()});
+ renderEditor()}
+function bindCatTabs(){$$('#catbox [data-ct]').forEach(b=>b.onclick=()=>{CAT.tab=b.dataset.ct;CAT.sub='list';sel(null);renderCatalogue()});$$('#catbox [data-cs]').forEach(b=>b.onclick=()=>{CAT.sub=b.dataset.cs;renderCatalogue()})}
+function openCat(kind,id){CAT.tab=kind;CAT.sub='list';sel(id);CAT.q='';CAT.filter='all';go('catalogue')}
+/* ---------- the editor on the right ---------- */
+const FIELDS={
+ work:[['name','Title','text'],['kind','Kind','select',WORK_KINDS],['years','Year (first professional premiere; one line per version)','years'],['composers','Composers','people'],['lyricists','Lyricists','people'],['bookWriters','Book writers','people'],['playwrights','Playwrights','people'],['artists','Artists (albums)','people'],['sourceMaterial','Based on (original work)','text'],['sourceAuthors','Original source by','people'],['director','Original director','text'],['choreographer','Original choreographer','text'],['castSize','Cast size','text'],['sourceTags','Source tags (e.g. from StageAgent)','list'],['links','Links (one per line)','lines'],['notes','Notes','area']],
+ song:[['title','Song title','text'],['work','Work','work'],['songType','Solo, duet, trio…','select',['',...SONG_TYPES]],['composers','Composers','people'],['lyricists','Lyricists','people'],['artists','Artists (for songs not from a show)','people'],['arrangers','Arrangers','people'],['singers','Who sings it, and their range in this song','singers'],['voiceParts','Who can sing it','checks','voiceParts'],['repCategories','Rep folder categories','checks','repCategories'],['genres','Genres','list'],['years','Year (first professional premiere; one line per version)','years'],['rangeByPart','Range by part (notes)','text'],['characters','Sung by (notes)','text'],['tags','Library tags','list'],['sourceTags','Source tags (e.g. from StageAgent)','list'],['links','Links (one per line)','lines'],['notes','Notes','area']],
+ character:[['name','Name','text'],['work','Work','work'],['voicePart','Voice part','text'],['vocalRange','Vocal range across the whole show','text'],['playingAge','Playing age','text'],['gender','Gender','text'],['description','Description (in our own words)','area'],['sourceTags','Source tags (e.g. from StageAgent)','list'],['links','Links (one per line)','lines'],['notes','Notes','area']],
+ creator:[['name','Name','text'],['roles','Roles','checks',ROLES],['sourceTags','Source tags','list'],['links','Links (one per line)','lines'],['notes','Notes','area']]};
+function current(){const k=CAT.tab;if(CAT.draft)return CAT.draft;if(!CAT.sel)return null;if(k==='creator'){const p=[...ci().people.values()].find(x=>x.id===CAT.sel);if(!p)return null;return p.rec?clone(p.rec):Object.assign(blank('creator'),{name:p.name,roles:[...p.roles],_virtual:true})}const r=lib.map(k).get(CAT.sel);return r?normWork(clone(r)):null}
+/* ---------- year lines: start with one, add as many as needed ---------- */
+function yearRow(y,ph){return '<div class="yrow"><input class="yy" type="number" value="'+esc((y&&y.year)||'')+'" placeholder="year"><input class="yl" value="'+esc((y&&y.label)||'')+'" placeholder="'+esc(ph)+'"><button type="button" class="small" title="Remove this line" onclick="this.parentElement.remove()">✕</button></div>'}
+function yearsHTML(id,ys,ph){ys=(ys||[]).filter(y=>y&&(y.year||y.label));if(!ys.length)ys=[{}];return '<div class="yrs2" id="'+id+'_yrs" data-ph="'+esc(ph)+'">'+ys.map(y=>yearRow(y,ph)).join('')+'</div><button type="button" class="small" onclick="addYearRow(\''+id+'\')">+ Add another year</button>'}
+function addYearRow(id){const c=document.getElementById(id+'_yrs');c.insertAdjacentHTML('beforeend',yearRow({},c.dataset.ph||''))}
+function readYears(id){const c=document.getElementById(id+'_yrs');if(!c)return [];return [...c.querySelectorAll('.yrow')].map(r=>({year:num(r.querySelector('.yy').value),label:r.querySelector('.yl').value.trim()})).filter(y=>y.year)}
+function fieldHTML(k,[f,label,type,opt],r){const v=r[f];const id='cf_'+f;const L=lib.meta.lists;
+ if(type==='select')return '<label class="f">'+esc(label)+'<select id="'+id+'">'+opt.map(o=>'<option'+(v===o?' selected':'')+'>'+esc(o)+'</option>').join('')+(v&&!opt.includes(v)?'<option selected>'+esc(v)+'</option>':'')+'</select></label>';
+ if(type==='people'){const w=k==='song'&&(f==='composers'||f==='lyricists')?lib.works.get(workId(r.work||'')):null;const ph=w&&list(w[f]).length?'Same as the show: '+list(w[f]).join(', '):'';return '<label class="f">'+esc(label)+'<input id="'+id+'" list="dl_people" value="'+esc(list(v).join(', '))+'" placeholder="'+esc(ph)+'">'+(ph&&!list(v).length?'<span class="small mute">Left empty, the show\'s '+(f==='composers'?'composers':'lyricists')+' are used</span>':'')+'</label>'}
+ if(type==='list')return '<label class="f">'+esc(label)+'<input id="'+id+'" value="'+esc(list(v).join(', '))+'"></label>';
+ if(type==='work')return '<label class="f">'+esc(label)+'<input id="'+id+'" list="dl_cworks" value="'+esc(v||'')+'"></label>';
+ if(type==='area')return '<label class="f" style="grid-column:1/-1">'+esc(label)+'<textarea id="'+id+'">'+esc(v||'')+'</textarea></label>';
+ if(type==='lines')return '<label class="f" style="grid-column:1/-1">'+esc(label)+'<textarea id="'+id+'" placeholder="https://…">'+esc(list(v).join('\n'))+'</textarea></label>';
+ if(type==='checks'){const vals=Array.isArray(opt)?opt:L[opt];const sel=list(v);return '<div style="grid-column:1/-1"><div class="small mute">'+esc(label)+'</div>'+checks(id,uniq(vals.concat(sel)),sel)+'</div>'}
+ if(type==='years'){const w=k==='song'?lib.works.get(workId(r.work||'')):null;const inh=w&&!list(v).length&&(w.years||[]).length?'<div class="small mute">Left empty, this song uses its show\'s year: '+esc(yearsTxt(null,w))+'</div>':'';return '<div style="grid-column:1/-1"><div class="small mute">'+esc(label)+'</div>'+inh+yearsHTML(id,v,'label, e.g. stage, film')+'</div>'}
+ if(type==='singers'){const chars=[...lib.characters.values()].filter(c=>c.work===r.work).map(c=>c.name);const S=(v||[]).concat([{}]);
+  return '<div style="grid-column:1/-1"><div class="small mute">'+esc(label)+'</div><datalist id="dl_wchars">'+opts(chars)+'</datalist><table class="t" id="singers"><tr><th>Character</th><th>Voice part</th><th>Range in this song</th><th>Whole show</th></tr>'+S.map((x,i)=>{const c=lib.characters.get(charId(r.work,x.character||''));return '<tr><td><input data-sg="character" list="dl_wchars" value="'+esc(x.character||'')+'"></td><td><input data-sg="part" value="'+esc(x.part||'')+'" placeholder="e.g. Tenor"></td><td><input data-sg="range" value="'+esc(x.range||'')+'" placeholder="e.g. C3–A4"></td><td class="small mute">'+esc(c?c.vocalRange||'':'')+(x.character&&!c?'<span class="warn">no character entry</span>':'')+'</td></tr>'}).join('')+'</table><button class="small" id="addSinger">Add a singer</button></div>'}
+ return '<label class="f">'+esc(label)+'<input id="'+id+'" value="'+esc(v==null?'':v)+'"></label>'}
+function readEditor(k,r){for(const [f,,type,opt] of FIELDS[k]){const id='cf_'+f;const el=$('#'+id);
+ if(type==='people'||type==='list')r[f]=list(el.value);else if(type==='lines')r[f]=el.value.split('\n').map(x=>x.trim()).filter(Boolean);
+ else if(type==='checks')r[f]=$$('input[name='+id+']:checked').map(x=>x.value);
+ else if(type==='years')r[f]=readYears(id);
+ else if(type==='singers')r[f]=$$('#singers tr').slice(1).map(tr=>{const o={};tr.querySelectorAll('[data-sg]').forEach(i=>{if(i.value.trim())o[i.dataset.sg]=i.value.trim()});return o}).filter(o=>o.character);
+ else if(el)r[f]=el.value.trim()}
+ if(k==='work'&&r.book)delete r.book;return r}
+function related(k,r){const I=ci();if(!r||(CAT.draft&&!CAT.draftOrig))return '';let h='';
+ if(k==='work'){const songs=(I.songsOf.get(r.id)||[]).sort((a,b)=>a.title.localeCompare(b.title)),chars=(I.charsOf.get(r.id)||[]).sort((a,b)=>a.name.localeCompare(b.name));const nf=I.wfiles.get(r.id)||0;
+  h+='<h3>In the library</h3><p>'+(nf?nf+' file'+(nf>1?'s':'')+' <button class="small" id="relfiles">Show them in Browse</button>':'<span class="mute">No files yet.</span>')+'</p>'+
+  '<h3>Songs ('+songs.length+')</h3>'+(songs.length?'<table class="t">'+songs.map(s=>'<tr><td><button class="link" data-go="song|'+esc(s.id)+'">'+esc(s.title)+'</button></td><td class="small mute">'+esc((s.singers||[]).map(x=>x.character+(x.range?' ('+x.range+')':'')).join(', ')||s.songType||'')+'</td><td><span class="badge'+(I.files.get(s.id)?' acc':'')+'">'+(I.files.get(s.id)||'no')+' files</span></td></tr>').join('')+'</table>':'')+'<div class="row"><input id="relNewSong" placeholder="New song title"><button class="small" id="relAddSong">Add song</button></div>'+
+  '<h3>Characters ('+chars.length+')</h3>'+(chars.length?'<table class="t">'+chars.map(c=>'<tr><td><button class="link" data-go="character|'+esc(c.id)+'">'+esc(c.name)+'</button></td><td class="small mute">'+esc([c.voicePart,c.vocalRange,c.playingAge?'age '+c.playingAge:''].filter(Boolean).join(' · '))+'</td><td class="small">'+((I.sungBy.get(c.id)||[]).length?(I.sungBy.get(c.id)||[]).length+' songs':'<span class="warn">no songs</span>')+'</td></tr>').join('')+'</table>':'')+'<div class="row"><input id="relNewChar" placeholder="New character name"><button class="small" id="relAddChar">Add character</button></div>'}
+ if(k==='song'){const files=[...lib.items.values()].filter(i=>songId(i.work,i.song)===r.id);
+  h+='<h3>Files ('+files.length+')</h3>'+(files.length?'<table class="t">'+files.map(i=>'<tr><td>'+esc(fileLabel(i).t)+'</td><td>'+esc(i.version||baseOf(i.path))+'</td><td style="text-align:right"><button class="small" data-open="'+i.id+'">Open</button> <button class="small" data-det="'+i.id+'">Details</button></td></tr>').join('')+'</table>':'<p class="mute">The library has no files for this song yet.</p>')+(lib.works.has(workId(r.work))?'<p><button class="link" data-go="work|'+workId(r.work)+'">Go to '+esc(r.work)+'</button></p>':'')}
+ if(k==='character'){const sung=I.sungBy.get(r.id)||[];h+='<h3>Songs ('+sung.length+')</h3>'+(sung.length?'<table class="t"><tr><th>Song</th><th>Part</th><th>Range in the song</th></tr>'+sung.map(([s,x])=>'<tr><td><button class="link" data-go="song|'+esc(s.id)+'">'+esc(s.title)+'</button></td><td>'+esc(x.part||'')+'</td><td>'+esc(x.range||'')+'</td></tr>').join('')+'</table><p class="note">Whole show: '+esc(r.vocalRange||'not set')+'</p>':'<p class="warn">Not in any song yet. Add the character to a song\'s singers.</p>')+'<p><button class="link" data-go="work|'+workId(r.work)+'">Go to '+esc(r.work)+'</button></p>'}
+ if(k==='creator'){const p=[...I.people.values()].find(x=>x.name===r.name);if(p){h+='<h3>Works ('+p.works.size+')</h3>'+[...p.works].sort().map(w=>lib.works.has(workId(w))?'<button class="link" data-go="work|'+workId(w)+'">'+esc(w)+'</button>':esc(w)).join('<br>')+(p.songs.size?'<h3>Songs credited</h3><p class="small">'+[...p.songs].map(id=>{const s=lib.songs.get(id);return s?'<button class="link" data-go="song|'+esc(id)+'">'+esc(s.title)+'</button>':''}).join(', ')+'</p>':'')}}
+ return h}
+function renderEditor(){const box=$('#catedit');const k=CAT.tab;const r=current();
+ if(!r){box.innerHTML='<div class="card"><h2>'+esc(KINDS[k])+'</h2><p>Pick one on the left to read or change it, or press <b>New</b> to add one. Nothing here needs a file: the catalogue can know about a show even if the library holds nothing from it yet.</p></div>';return}
+ const works=[...lib.works.values()].map(w=>w.name).sort();const isNew=!!CAT.draft&&!CAT.draftOrig;
+ box.innerHTML='<div class="card"><div class="row"><h2 style="margin:0;flex:1">'+(isNew?'New '+({work:'work',song:'song',character:'character',creator:'writer or creative'}[k]):esc(recName(k,CAT.draftOrig?origOf(k,r)||r:r)))+'</h2>'+(!isNew?'<button class="small" id="cexp">Export</button><button class="small" id="cdel">Delete…</button>':'')+'<button class="pri" id="csave">Save</button></div>'+
+ (r._virtual?'<p class="note">Named in the catalogue but with no entry of their own yet. Saving creates one.</p>':'')+
+ '<datalist id="dl_people">'+opts(people())+'</datalist><datalist id="dl_cworks">'+opts(works)+'</datalist>'+
+ '<div class="grid2" style="margin-top:10px">'+FIELDS[k].map(f=>fieldHTML(k,f,r)).join('')+'</div>'+
+ (r.updated?'<p class="note">Last changed '+esc(r.updated.replace('T',' ').slice(0,16))+(r.updatedBy?' by '+esc(r.updatedBy):'')+'</p>':'')+related(k,r)+'</div>';
+ box.querySelectorAll('label.chip input[type=checkbox]').forEach(cb=>cb.onchange=()=>cb.parentElement.classList.toggle('on',cb.checked));
+ const keepEditing=rec=>{if(!CAT.draft||CAT.draftOrig)CAT.draftOrig=CAT.draftOrig||r.id;if(isNew)CAT.draftOrig=null;CAT.draft=rec;renderEditor()};
+ const as=$('#addSinger');if(as)as.onclick=()=>{const rec=readEditor(k,clone(r));rec.singers.push({character:''});keepEditing(rec)};
+ const sw=$('#cf_work');if(sw&&k==='song')sw.onchange=()=>keepEditing(readEditor(k,clone(r)));
+ $('#csave').onclick=()=>saveCat(k,readEditor(k,clone(r)),isNew?null:origOf(k,r));
+ const d=$('#cdel');if(d)d.onclick=()=>deleteCat(k,r);const e=$('#cexp');if(e)e.onclick=()=>downloadPack(packFrom(lib,{kind:k,rec:r},recName(k,r)));
+ box.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const [kk,id]=b.dataset.go.split('|');CAT.tab=kk;sel(id);renderCatalogue();window.scrollTo(0,0)});
+ box.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openItem(lib.items.get(b.dataset.open)));box.querySelectorAll('[data-det]').forEach(b=>b.onclick=()=>showDetails(lib.items.get(b.dataset.det)));
+ const rf=$('#relfiles');if(rf)rf.onclick=()=>{F.work=r.name;renderFacets();renderResults();go('browse')};
+ const add=async(kind,inp)=>{const n=$(inp).value.trim();if(!n)return;const rec=blank(kind);if(kind==='song')Object.assign(rec,{title:n,work:r.name,composers:list(r.composers),lyricists:list(r.lyricists),years:clone(r.years||[])});else Object.assign(rec,{name:n,work:r.name});await saveCat(kind,rec,null,true)};
+ const a1=$('#relAddSong');if(a1)a1.onclick=()=>add('song','#relNewSong');const a2=$('#relAddChar');if(a2)a2.onclick=()=>add('character','#relNewChar')}
+// the stored record being edited (for creators named in works but with no entry yet, a stand-in so renames still carry through)
+function origOf(k,r){const id=CAT.draftOrig||CAT.sel||r.id;const m=lib.map(k).get(id);if(m)return m;if(k==='creator'){const p=[...ci().people.values()].find(x=>x.id===id);if(p)return {id:p.id,name:p.name,_virtual:true}}return null}
+/* ---------- saving, with renames carried through everything that points at the record ---------- */
+async function saveCat(k,rec,orig,stay){const nm=recName(k,rec);if(!nm){toast('Give it a name first.');return}if((k==='song'||k==='character')&&!rec.work){toast('Say which work it belongs to.');return}
+ if(!userName()){const n=prompt('Your name, for the change log:');if(n)setUserName(n.trim());renderWho()}
+ delete rec._virtual;const id=idFor(k,rec);const M=lib.map(k);
+ if(id!==(orig&&orig.id)&&M.has(id)){toast('There is already an entry called '+nm+(rec.work?' in '+rec.work:'')+'. Open that one instead.',6000);return}
+ rec.id=id;rec.schema=1;rec.updated=nowISO();rec.updatedBy=userName()||'someone';busy('Saving…');let note='';
+ try{
+  if(orig&&orig.id!==id){note=await renameCascade(k,orig,rec);await lib.delRec(k,orig.id)}
+  await lib.saveRec(k,rec);
+  const real=orig&&!orig._virtual;await lib.log({action:real?'catalogue-edit':'catalogue-add',kind:k,ids:[id],changes:real?diff(orig,rec):undefined,summary:(real?'Changed ':'Added ')+k+' '+nm+(rec.work&&k!=='work'?' ('+rec.work+')':'')+(note?'. '+note:'')});
+  busy(false);toast('Saved.'+(note?' '+note:''));dirty();if(!stay)sel(id);else if(CAT.draft&&CAT.draftOrig===null&&!CAT.draft.id)sel(CAT.sel);renderCatalogue();renderFacets();renderResults()
+ }catch(e){busy(false);console.error(e);toast('Could not save: '+e.message,6000)}}
+async function renameCascade(k,o,n){let c=0;const W=new Date().toISOString();
+ if(k==='work'){const on=o.name,nn=n.name;
+  for(const s of [...lib.songs.values()].filter(s=>s.work===on)){const r=clone(s);r.work=nn;r.id=songId(nn,r.title);await lib.delRec('song',s.id);await lib.saveRec('song',r);c++}
+  for(const ch of [...lib.characters.values()].filter(x=>x.work===on)){const r=clone(ch);r.work=nn;r.id=charId(nn,r.name);await lib.delRec('character',ch.id);await lib.saveRec('character',r);c++}
+  for(const it of [...lib.items.values()].filter(i=>i.work===on)){it.work=nn;await lib.saveItem(it);c++}}
+ if(k==='song'){for(const it of [...lib.items.values()].filter(i=>i.work===o.work&&i.song===o.title)){it.work=n.work;it.song=n.title;await lib.saveItem(it);c++}}
+ if(k==='character'){for(const s of [...lib.songs.values()].filter(s=>s.work===o.work&&(s.singers||[]).some(x=>x.character===o.name))){const r=clone(s);r.singers.forEach(x=>{if(x.character===o.name)x.character=n.name});if(o.work!==n.work)r.singers=r.singers.filter(x=>x.character!==n.name);await lib.saveRec('song',r);c++}}
+ if(k==='creator'){const swap=a=>list(a).map(x=>x===o.name?n.name:x);
+  for(const w of lib.works.values()){let ch=false;for(const [f] of WORK_PEOPLE){const b=swap(w[f]);if(stable(b)!==stable(list(w[f]))){w[f]=b;ch=true}}if(ch){await lib.saveRec('work',w);c++}}
+  for(const s of lib.songs.values()){let ch=false;for(const [f] of SONG_PEOPLE){const b=swap(s[f]);if(stable(b)!==stable(list(s[f]))){s[f]=b;ch=true}}if(ch){await lib.saveRec('song',s);c++}}
+  for(const it of lib.items.values()){const b=swap(it.arrangers);if(stable(b)!==stable(list(it.arrangers))){it.arrangers=b;await lib.saveItem(it);c++}}}
+ return c?'Updated '+c+' linked entr'+(c==1?'y':'ies')+' to match.':''}
+async function deleteCat(k,r){const I=ci();let body='<p>This removes it from the catalogue only. No files are deleted.</p>',btns=[{label:'Cancel',value:false}];
+ if(k==='work'){const s=(I.songsOf.get(r.id)||[]).length,c=(I.charsOf.get(r.id)||[]).length;body+='<p>'+esc(r.name)+' has '+s+' songs and '+c+' characters in the catalogue'+((I.wfiles.get(r.id)||0)?' and '+I.wfiles.get(r.id)+' files in the library (they stay)':'')+'.</p>';btns.push({label:'Delete the work only',value:'one'});if(s||c)btns.push({label:'Delete it with its songs and characters',value:'all',pri:1})}
+ else if(k==='character'){const n=(I.sungBy.get(r.id)||[]).length;btns.push({label:'Delete',value:'one',pri:!n});if(n)btns.push({label:'Delete and take them out of '+n+' songs',value:'all',pri:1})}
+ else if(k==='creator'){const p=[...I.people.values()].find(x=>x.name===r.name);const n=p?p.works.size+p.songs.size:0;if(lib.creators.has(r.id))btns.push({label:'Delete their entry',value:'one'});if(n)btns.push({label:'Delete and remove their name from '+n+' works and songs',value:'all',pri:1})}
+ else btns.push({label:'Delete',value:'one',pri:1});
+ const a=await ask('Delete '+recName(k,r)+'?',body,btns);if(!a.value)return;busy('Deleting…');let n=1;
+ try{
+  if(k==='work'&&a.value==='all'){for(const s of I.songsOf.get(r.id)||[]){await lib.delRec('song',s.id);n++}for(const c of I.charsOf.get(r.id)||[]){await lib.delRec('character',c.id);n++}}
+  if(k==='character'&&a.value==='all')for(const [s] of I.sungBy.get(r.id)||[]){s.singers=s.singers.filter(x=>x.character!==r.name);await lib.saveRec('song',s)}
+  if(k==='creator'&&a.value==='all'){const rm=v=>list(v).filter(x=>x!==r.name);for(const w of lib.works.values()){let ch=false;for(const [f] of WORK_PEOPLE){if(list(w[f]).includes(r.name)){w[f]=rm(w[f]);ch=true}}if(ch)await lib.saveRec('work',w)}for(const s of lib.songs.values()){let ch=false;for(const [f] of SONG_PEOPLE){if(list(s[f]).includes(r.name)){s[f]=rm(s[f]);ch=true}}if(ch)await lib.saveRec('song',s)}}
+  if(lib.map(k).has(r.id))await lib.delRec(k,r.id);
+  await lib.log({action:'catalogue-delete',kind:k,ids:[r.id],record:r,summary:'Deleted '+k+' '+recName(k,r)+(n>1?' with '+(n-1)+' linked entries':'')+(a.value==='all'&&k!=='work'?' and removed it from linked entries':'')});
+  busy(false);toast('Deleted.');dirty();sel(null);renderCatalogue();renderFacets();renderResults()}catch(e){busy(false);toast('Could not delete: '+e.message,6000)}}
+/* ---------- check: anything not connected to anything ---------- */
+function catFlags(){const I=ci();const F_=[];
+ for(const c of lib.characters.values())if(!(I.sungBy.get(c.id)||[]).length)F_.push({k:'character',id:c.id,t:c.name+' ('+c.work+')',why:'Character not in any song'});
+ for(const s of lib.songs.values()){for(const x of s.singers||[])if(!lib.characters.has(charId(s.work,x.character)))F_.push({k:'song',id:s.id,t:s.title+' ('+s.work+')',why:'Sung by '+x.character+', who has no character entry',fix:'char',work:s.work,name:x.character});
+  if(s.work&&!lib.works.has(workId(s.work)))F_.push({k:'song',id:s.id,t:s.title,why:'Its work '+s.work+' isn\'t in the catalogue',fix:'work',name:s.work})}
+ for(const c of lib.characters.values())if(!lib.works.has(workId(c.work)))F_.push({k:'character',id:c.id,t:c.name,why:'Its work '+c.work+' isn\'t in the catalogue',fix:'work',name:c.work});
+ for(const w of lib.works.values())if(!(I.songsOf.get(w.id)||[]).length&&!(I.charsOf.get(w.id)||[]).length)F_.push({k:'work',id:w.id,t:w.name,why:'No songs or characters'});
+ for(const p of I.people.values())if(p.rec&&!p.works.size&&!p.songs.size&&!p.files)F_.push({k:'creator',id:p.id,t:p.name,why:'Not linked to any work or song'});
+ const seen=new Set;for(const it of lib.items.values()){const k=songId(it.work,it.song);if(it.song&&!lib.songs.has(k)&&!seen.has(k)){seen.add(k);F_.push({k:'file',id:it.id,t:it.song+(it.work?' ('+it.work+')':''),why:'Files with no song entry in the catalogue',fix:'song',work:it.work,name:it.song})}}
+ return F_}
+function renderCatCheck(){const F_=catFlags();const groups={};F_.forEach(f=>{(groups[f.why.replace(/^Sung by .*/,'Singers with no character entry').replace(/^Its work .*/,'Work missing from the catalogue')]=groups[f.why.replace(/^Sung by .*/,'Singers with no character entry').replace(/^Its work .*/,'Work missing from the catalogue')]||[]).push(f)});
+ return '<div class="card"><h2>Check catalogue</h2><p>Data that isn\'t connected to anything. Nothing here is wrong as such; it\'s a to-do list.</p>'+(F_.length?Object.entries(groups).map(([g,a])=>'<h3>'+esc(g)+' ('+a.length+')</h3><table class="t">'+a.slice(0,200).map((f,i)=>'<tr><td>'+esc(f.t)+'<div class="small mute">'+esc(f.why)+'</div></td><td style="text-align:right;white-space:nowrap">'+(f.fix?'<button class="small" data-fix="'+esc(JSON.stringify(f))+'">'+({char:'Create the character',work:'Create the work',song:'Create the song'}[f.fix])+'</button> ':'')+(f.k!=='file'?'<button class="small" data-go="'+f.k+'|'+esc(f.id)+'">Open</button>':'<button class="small" data-det="'+f.id+'">File details</button>')+'</td></tr>').join('')+'</table>'+(a.length>200?'<p class="note">First 200 shown.</p>':'')).join(''):'<p class="ok">Everything is connected.</p>')+'</div>'}
+function bindCatCheck(){const b=$('#catbox');b.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>{const [k,id]=x.dataset.go.split('|');openCat(k,id)});b.querySelectorAll('[data-det]').forEach(x=>x.onclick=()=>showDetails(lib.items.get(x.dataset.det)));
+ b.querySelectorAll('[data-fix]').forEach(x=>x.onclick=async()=>{const f=JSON.parse(x.dataset.fix);let rec;
+  if(f.fix==='char')rec=Object.assign(blank('character'),{name:f.name,work:f.work});
+  if(f.fix==='work'){rec=Object.assign(blank('work'),{name:f.name});const s=[...lib.songs.values()].find(s=>s.work===f.name);if(s){rec.composers=list(s.composers);rec.lyricists=list(s.lyricists)}if(f.name.startsWith('('))rec.kind='Other'}
+  if(f.fix==='song'){const it=[...lib.items.values()].find(i=>i.work===f.work&&i.song===f.name);const w=lib.works.get(workId(f.work))||{};rec=Object.assign(blank('song'),{title:f.name,work:f.work||'',composers:list(w.composers),lyricists:list(w.lyricists),years:clone(w.years||[])})}
+  await saveCat(f.fix==='char'?'character':f.fix,rec,null,true);CAT.sub='check';renderCatalogue()})}
+/* ---------- catalogue packs: one file of catalogue data, any size ---------- */
+function packFrom(L,sel,name){const P={schema:1,kind:'catalogue-pack',name:name||L.meta.name,from:L.meta.name,created:nowISO(),creators:[],works:[],songs:[],characters:[]};const W=new Set,S=new Set,C=new Set,Pp=new Set;
+ const addWork=n=>{if(!n||W.has(n))return;W.add(n);for(const s of L.songs.values())if(s.work===n)S.add(s.id);for(const c of L.characters.values())if(c.work===n)C.add(c.id)};
+ if(sel.kind==='all'){[...L.works.values()].forEach(w=>W.add(w.name));[...L.songs.values()].forEach(s=>S.add(s.id));[...L.characters.values()].forEach(c=>C.add(c.id));[...L.creators.values()].forEach(c=>Pp.add(c.name))}
+ else if(sel.kind==='work')addWork(sel.rec.name);
+ else if(sel.kind==='song'){S.add(sel.rec.id);W.add(sel.rec.work);(sel.rec.singers||[]).forEach(x=>C.add(charId(sel.rec.work,x.character)))}
+ else if(sel.kind==='character'){C.add(sel.rec.id);W.add(sel.rec.work);for(const s of L.songs.values())if((s.singers||[]).some(x=>charId(s.work,x.character)===sel.rec.id))S.add(s.id)}
+ else if(sel.kind==='creator'){const n=sel.rec.name;Pp.add(n);for(const w of L.works.values())if(WORK_PEOPLE.some(([f])=>list(normWork(w)[f]).includes(n)))addWork(w.name);for(const s of L.songs.values())if(SONG_PEOPLE.some(([f])=>list(s[f]).includes(n))){S.add(s.id);W.add(s.work)}}
+ else if(sel.kind==='list'){for(const [k,id] of sel.ids){const r=L.map(k).get(id);if(!r)continue;if(k==='work')addWork(r.name);if(k==='song'){S.add(id);W.add(r.work)}if(k==='character'){C.add(id);W.add(r.work)}if(k==='creator')Pp.add(r.name)}}
+ for(const n of W){const w=L.works.get(workId(n));if(w){P.works.push(clone(normWork(w)));WORK_PEOPLE.forEach(([f])=>list(w[f]).forEach(x=>Pp.add(x)))}}
+ for(const id of S){const s=L.songs.get(id);if(s){P.songs.push(clone(s));SONG_PEOPLE.forEach(([f])=>list(s[f]).forEach(x=>Pp.add(x)))}}
+ for(const id of C){const c=L.characters.get(id);if(c)P.characters.push(clone(c))}
+ for(const n of Pp){const c=L.creators.get(creatorId(n));if(c)P.creators.push(clone(c))}
+ for(const k of ['works','songs','characters','creators'])P[k].forEach(r=>{delete r.book});return P}
+function downloadPack(P){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(P,null,1)],{type:'application/json'}));a.download='catalogue - '+sanitize(P.name||'export')+'.json';a.click();toast('Exported '+P.works.length+' works, '+P.songs.length+' songs, '+P.characters.length+' characters and '+P.creators.length+' creatives.')}
+// Accepts the flat format above, or works with their songs and characters nested inside them, or a single song/character/work record.
+function flattenPack(raw){const P={name:raw.name||'',creators:[],works:[],songs:[],characters:[]};const arr=v=>Array.isArray(v)?v:v?[v]:[];
+ for(const w of arr(raw.works)){const x=clone(w);for(const s of arr(x.songs))P.songs.push(Object.assign({work:x.name},typeof s==='string'?{title:s}:s));for(const c of arr(x.characters))P.characters.push(Object.assign({work:x.name},typeof c==='string'?{name:c}:c));delete x.songs;delete x.characters;P.works.push(x)}
+ P.songs.push(...arr(raw.songs));P.characters.push(...arr(raw.characters));P.creators.push(...arr(raw.creators||raw.writers));
+ if(!raw.works&&!raw.songs&&!raw.characters&&!raw.creators){if(raw.title)P.songs.push(raw);else if(raw.name&&raw.work)P.characters.push(raw);else if(raw.name)P.works.push(raw)}
+ return P}
+function mergeLists(f,a,b){if(f==='singers'){const out=clone(a||[]);for(const x of b||[]){const m=out.find(y=>y.character===x.character);if(!m)out.push(clone(x));else for(const k in x)if(isEmpty(m[k]))m[k]=x[k]}return out}
+ if(f==='years'){const out=clone(a||[]);for(const y of b||[])if(!out.some(z=>z.year===y.year))out.push(clone(y));return out}
+ const out=clone(a||[]);for(const x of b||[])if(!out.some(y=>stable(y)===stable(x)))out.push(clone(x));return out}
+const SKIP=new Set(['id','schema','updated','updatedBy','book']);
+const TEXTY=new Set(['notes','description','yearNote','characters','style']);
+const combineVal=(f,a,b)=>Array.isArray(a)?mergeLists(f,a,b):(String(a||'').includes(String(b))?a:(a?a+'\n':'')+b);
+function buildReview(raw,target,label){const P=flattenPack(raw);const R={label,target,name:P.name||label,adds:[],fills:[],conf:[],same:0,bad:[]};
+ const kinds=[['creator','creators'],['work','works'],['song','songs'],['character','characters']];
+ for(const [k,key] of kinds)for(const r0 of P[key]){const r=Object.assign(blank(k),normWork(clone(r0)));delete r.book;if(!recName(k,r)||((k==='song'||k==='character')&&!r.work)){R.bad.push(k+': '+(recName(k,r)||'(no name)'));continue}
+  const id=idFor(k,r);r.id=id;const L=target.map(k).get(id);
+  if(!L){if(!R.adds.some(a=>a.k===k&&a.rec.id===id))R.adds.push({k,rec:r,sel:true});continue}
+  let any=false;const Lc=normWork(clone(L));for(const f of Object.keys(r)){if(SKIP.has(f))continue;const v=r[f];if(isEmpty(v))continue;const lv=Lc[f];
+   if(isEmpty(lv)){R.fills.push({k,id,t:recName(k,L),work:L.work,f,v,sel:true});any=true;continue}
+   if(stable(lv)===stable(v))continue;
+   if(Array.isArray(lv)&&Array.isArray(v)){const m=mergeLists(f,lv,v);if(stable(m)===stable(lv))continue;R.conf.push({k,id,t:recName(k,L),work:L.work,f,mine:lv,theirs:v,choice:'combine'});any=true;continue}
+   if(TEXTY.has(f)&&String(lv).includes(String(v)))continue;R.conf.push({k,id,t:recName(k,L),work:L.work,f,mine:lv,theirs:v,choice:TEXTY.has(f)?'combine':'keep'});any=true}
+  if(!any)R.same++}
+ return R}
+function openReview(raw,target,label){try{REV=buildReview(raw,target,label)}catch(e){toast('That file isn\'t a catalogue pack: '+e.message,6000);return}CAT.sub='review';go('catalogue')}
+const fLabel=(k,f)=>((FIELDS[k]||[]).find(x=>x[0]===f)||[0,f])[1];
+const showV=v=>esc(Array.isArray(v)?v.map(x=>typeof x==='object'?Object.values(x).filter(Boolean).join(' '):x).join(', '):typeof v==='object'?JSON.stringify(v):v);
+function renderReview(){if(!REV)return '<div class="card"><p>Nothing to review.</p></div>';const R=REV;const into=R.target===lib?'this library':R.target.meta.name;
+ const byK=k=>R.adds.filter(a=>a.k===k);
+ return '<div class="card"><h2>Review: '+esc(R.name)+'</h2><p>Adding into <b>'+esc(into)+'</b>. Nothing is replaced unless you choose it. '+R.same+' entries are already the same.</p>'+(R.bad.length?'<p class="warn small">Skipped (missing a name or work): '+esc(R.bad.slice(0,20).join('; '))+'</p>':'')+
+ '<h3>New entries ('+R.adds.filter(a=>a.sel).length+' of '+R.adds.length+' ticked)</h3>'+(R.adds.length?'<div class="row small"><button class="small" data-ra="1">Tick all</button><button class="small" data-ra="0">Untick all</button></div>'+['creator','work','song','character'].filter(k=>byK(k).length).map(k=>'<div class="small mute" style="margin-top:6px">'+esc(KINDS[k])+' ('+byK(k).length+')</div><div style="max-height:220px;overflow:auto">'+byK(k).map(a=>'<label class="row small"><input type="checkbox" data-add="'+R.adds.indexOf(a)+'" '+(a.sel?'checked':'')+'>'+esc(recName(k,a.rec))+(a.rec.work&&k!=='work'?' <span class="mute">('+esc(a.rec.work)+')</span>':'')+'</label>').join('')+'</div>').join(''):'<p class="mute">None.</p>')+
+ '<h3>Details that fill gaps ('+R.fills.length+')</h3>'+(R.fills.length?'<label class="row small"><input type="checkbox" id="rfill" '+(R.fills.every(x=>x.sel)?'checked':'')+'> Fill in all of these (they only add to empty fields)</label><div style="max-height:200px;overflow:auto" class="small">'+R.fills.slice(0,300).map(x=>'<div>'+esc(x.t)+(x.work&&x.k!=='work'?' ('+esc(x.work)+')':'')+': <b>'+esc(fLabel(x.k,x.f))+'</b> = '+showV(x.v)+'</div>').join('')+'</div>':'<p class="mute">None.</p>')+
+ '<h3>Disagreements: you decide ('+R.conf.length+')</h3>'+(R.conf.length?'<table class="t"><tr><th>Entry and field</th><th>Here now</th><th>In the pack</th><th>Do</th></tr>'+R.conf.map((x,i)=>'<tr><td>'+esc(x.t)+(x.work&&x.k!=='work'?' <span class="mute small">('+esc(x.work)+')</span>':'')+'<div class="small"><b>'+esc(fLabel(x.k,x.f))+'</b></div></td><td class="small">'+showV(x.mine)+'</td><td class="small">'+showV(x.theirs)+'</td><td><select data-rc="'+i+'"><option value="keep"'+(x.choice==='keep'?' selected':'')+'>Keep what\'s here</option><option value="use"'+(x.choice==='use'?' selected':'')+'>Use the pack\'s</option>'+(Array.isArray(x.mine)||TEXTY.has(x.f)?'<option value="combine"'+(x.choice==='combine'?' selected':'')+'>'+(TEXTY.has(x.f)?'Keep both texts':'Combine both')+'</option>':'')+'</select></td></tr>').join('')+'</table>':'<p class="mute">None.</p>')+
+ '<div class="row" style="margin-top:14px;justify-content:flex-end"><button id="rcancel">Cancel</button><button class="pri" id="rgo">Add to '+esc(into)+'</button></div></div>'}
+function bindReview(){const b=$('#catbox');b.querySelectorAll('[data-add]').forEach(c=>c.onchange=()=>{REV.adds[+c.dataset.add].sel=c.checked});b.querySelectorAll('[data-ra]').forEach(x=>x.onclick=()=>{REV.adds.forEach(a=>a.sel=x.dataset.ra==='1');renderCatalogue()});
+ const rf=$('#rfill');if(rf)rf.onchange=()=>REV.fills.forEach(x=>x.sel=rf.checked);b.querySelectorAll('[data-rc]').forEach(s=>s.onchange=()=>{REV.conf[+s.dataset.rc].choice=s.value});
+ const rc=$('#rcancel');if(rc)rc.onclick=()=>{REV=null;CAT.sub='io';renderCatalogue()};const rg=$('#rgo');if(rg)rg.onclick=applyReview}
+async function applyReview(){const R=REV,T=R.target;if(!userName()){const n=prompt('Your name, for the change log:');if(n)setUserName(n.trim());renderWho()}const who=userName()||'someone',when=nowISO();
+ const edits=new Map;const get=(k,id)=>{const key=k+'|'+id;if(!edits.has(key))edits.set(key,{k,rec:clone(T.map(k).get(id))});return edits.get(key).rec};
+ for(const x of R.fills)if(x.sel)get(x.k,x.id)[x.f]=clone(x.v);
+ let replaced=0,combined=0;for(const x of R.conf){if(x.choice==='use'){get(x.k,x.id)[x.f]=clone(x.theirs);replaced++}else if(x.choice==='combine'){get(x.k,x.id)[x.f]=combineVal(x.f,x.mine,x.theirs);combined++}}
+ const adds=R.adds.filter(a=>a.sel);const jobs=adds.map(a=>[a.k,Object.assign(a.rec,{updated:when,updatedBy:who})]).concat([...edits.values()].map(e=>[e.k,Object.assign(e.rec,{updated:when,updatedBy:who})]));
+ try{await pool(jobs,8,([k,r])=>T.saveRec(k,r),(d,t)=>busy('Adding to the catalogue…',d,t));
+  const sum=adds.length+' new entries, '+R.fills.filter(x=>x.sel).length+' gaps filled, '+replaced+' replaced, '+combined+' combined';
+  await T.log({action:'catalogue-import',pack:R.name,ids:jobs.map(([k,r])=>r.id),summary:'Catalogue pack "'+R.name+'": '+sum});
+  busy(false);toast('Done: '+sum+'.',6000);REV=null;dirty();CAT.sub='list';renderCatalogue();renderFacets();renderResults()}catch(e){busy(false);toast('Could not finish: '+e.message,6000)}}
+function renderIO(){const I=ci();const ws=[...lib.works.values()].map(w=>w.name).sort(),ps=[...I.people.keys()].sort();
+ return '<div class="card"><h2>Import a catalogue pack</h2><p>A pack is one file of catalogue data, from a single detail to whole bodies of work. Importing only ever adds: new entries come in, empty fields get filled, and anything that disagrees with what\'s here is shown to you to decide.</p><div class="drop" id="packdrop">Drop a pack file (.json) here, or <button class="link" id="packpick">choose one</button>.</div></div>'+
+ '<div class="card"><h2>Export</h2><p>Download the catalogue, or a section of it, as a pack another library can import.</p><div class="row"><button class="pri" id="exAll">Whole catalogue</button></div><div class="row" style="margin-top:10px"><select id="exWork"><option value="">One work, with its songs and characters…</option>'+ws.map(w=>'<option>'+esc(w)+'</option>').join('')+'</select><button id="exWorkB">Export work</button></div><div class="row" style="margin-top:10px"><select id="exPer"><option value="">Everything by one writer or creative…</option>'+ps.map(p=>'<option>'+esc(p)+'</option>').join('')+'</select><button id="exPerB">Export</button></div><div class="row" style="margin-top:10px"><button id="exList">Export what the current list shows</button><span class="note">(the list on the '+esc(KINDS[CAT.tab])+' tab, with its search and filter)</span></div></div>'}
+function bindIO(){const take=async f=>{try{openReview(JSON.parse(await f.text()),lib,f.name)}catch(e){toast('Couldn\'t read that file: '+e.message,6000)}};
+ const d=$('#packdrop');d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();d.classList.remove('over');if(e.dataTransfer.files[0])take(e.dataTransfer.files[0])};
+ $('#packpick').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>i.files[0]&&take(i.files[0]);i.click()};
+ $('#exAll').onclick=()=>downloadPack(packFrom(lib,{kind:'all'},lib.meta.name+' catalogue'));
+ $('#exWorkB').onclick=()=>{const n=$('#exWork').value;const w=lib.works.get(workId(n));if(w)downloadPack(packFrom(lib,{kind:'work',rec:w},n))};
+ $('#exPerB').onclick=()=>{const n=$('#exPer').value;if(n)downloadPack(packFrom(lib,{kind:'creator',rec:{name:n}},n))};
+ $('#exList').onclick=()=>{const R=rows();const k=CAT.tab;downloadPack(packFrom(lib,k==='creator'?{kind:'list',ids:[]}:{kind:'list',ids:R.map(r=>[k,r.id])},KINDS[k]+(CAT.q?' - '+CAT.q:'')))}}
+
+</script>
+</body></html>
